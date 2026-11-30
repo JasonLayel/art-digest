@@ -52,10 +52,21 @@ for (const sub of SUBS) {
 out.push('', '### Does the bot user-agent fare differently?', '');
 const asBot = await ask(`https://www.reddit.com/r/${SUBS[0]}/top.json?t=day&limit=5&raw_json=1`, BOT_UA);
 out.push(`- browser UA: **${single.status}** · declared bot UA: **${asBot.status}**`);
+// A refusal is a refusal whatever its number. The first version of this only
+// looked for 429 and so called a pair of 403s "at least one route answered",
+// which is the opposite of what they mean: 429 is "too fast", 403 is "not
+// you". On a single slow request the distinction does not matter — both say
+// the shape of the request is not the problem.
+const refused = (status) => status === 403 || status === 429 || status === 'error';
 out.push(
   '',
-  single.status === 429 && asBot.status === 429
-    ? '> Both refused on a single slow request, so this is the runner being blocked, not the pacing or the grouping. Only credentials, or collecting from somewhere else, will change it.'
+  refused(single.status) && refused(asBot.status)
+    ? `> Both user-agents were refused (${single.status} and ${asBot.status}) on a SINGLE slow request, so this is ` +
+      'the runner being blocked, not the pacing, the grouping or the order. ' +
+      (single.status === 403 || asBot.status === 403
+        ? 'A 403 is "not you" rather than "too fast", so waiting changes nothing. '
+        : '') +
+      'Only credentials, or collecting from somewhere other than this runner, will change it.'
     : '> At least one route answered, so the shape of the requests is worth fixing before giving up on Reddit.'
 );
 
