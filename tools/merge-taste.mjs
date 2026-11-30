@@ -12,6 +12,7 @@
 
 import { readFile, writeFile } from 'node:fs/promises';
 import { itemWords } from '../collect.mjs';
+import { buildCorpus, corpusShare } from './corpus.mjs';
 
 const MAX_WEIGHT = 10;
 const MAX_LIKES = 200;
@@ -115,32 +116,114 @@ const bump = (table, key, by = 1) => {
 };
 
 /** Adds what the likes say to a profile, without disturbing what is already there. */
-export function mergeLikes(taste, likes) {
-  const next = {
+/** A context that names a rank rather than a subject: Pixiv labels every pick
+ *  "Daily ranking #42", which describes where it placed and nothing else. */
+const isPositional = (context) => /#\s*\d+|\branking\b|\bno\.?\s*\d+/i.test(String(context || ''));
+
+/** Danbooru tags an unknown artist; a placeholder is not a person. */
+const PLACEHOLDERS = new Set(['anon', 'anonymous', 'unknown', 'various', 'n/a', 'none', 'artist request']);
+
+/** A source's own label is not a subject either. */
+const isSourceLabel = (context) => /^(trending|top today|latest)$/i.test(String(context || '').trim());
+
+export function mergeLikes(taste, likes, { corpus = [], ceiling = 0.08 } = {}) {
+  const base = {
     keywords: { ...(taste.keywords || {}) },
     artists: { ...(taste.artists || {}) },
     contexts: { ...(taste.contexts || {}) },
-    mute: [...(taste.mute || [])],
   };
+  // Counted apart from the profile, so that what the likes say can be judged
+  // and scaled on its own before it is allowed anywhere near what is already
+  // there. Folding them into one table is what let 39 hearts demote a word
+  // distilled from 3,000 likes.
+  const gained = { keywords: {}, artists: {}, contexts: {} };
+  // Counted apart from weight: a tag contributes 1 and a title word 0.5, so
+  // a floor on weight alone would demand four sightings of a title word and
+  // two of a tag for the same reason.
+  const seen = {};
 
   for (const like of likes) {
-    if (like.artist) bump(next.artists, like.artist.replace(/^u\//, ''), 1);
-    if (like.context) bump(next.contexts, like.context, 1);
+    const artist = String(like.artist || '').replace(/^u\//, '').trim();
+    if (artist && !PLACEHOLDERS.has(artist.toLowerCase())) bump(gained.artists, artist, 1);
+    // "Daily ranking #42" would teach the digest to favour whatever lands at
+    // 42 tomorrow, and "Trending" would boost a whole source twice over.
+    if (like.context && !isPositional(like.context) && !isSourceLabel(like.context)) {
+      bump(gained.contexts, like.context, 1);
+    }
     // Tags are deliberate vocabulary; words from a title are a weaker guess.
-    for (const tag of like.tags) bump(next.keywords, String(tag).toLowerCase(), 1);
-    for (const word of itemWords({ title: like.title })) bump(next.keywords, word, 0.5);
+    for (const tag of like.tags) {
+      const term = String(tag).toLowerCase().trim();
+      if (!term) continue;
+      bump(gained.keywords, term, 1);
+      seen[term] = (seen[term] || 0) + 1;
+    }
+    for (const word of itemWords({ title: like.title })) {
+      bump(gained.keywords, word, 0.5);
+      seen[word] = (seen[word] || 0) + 1;
+    }
   }
 
-  // Keep the profile from growing without bound: the heaviest terms survive.
-  const trim = (table) =>
-    Object.fromEntries(
-      Object.entries(table)
-        .sort((a, b) => b[1] - a[1])
-        .slice(0, MAX_TERMS)
-        .map(([k, v]) => [k, Math.round(v * 100) / 100])
-    );
+  /**
+   * A tag has to clear two bars to become a keyword.
+   *
+   * Repeat evidence, because one appearance in a batch this small is a
+   * coincidence: a single heart drags in every tag the piece happened to
+   * carry, down to "鳴潮1000users入り", which is a bookmark count.
+   *
+   * And a share of the stream under the ceiling, because frequency in the
+   * likes measures how common a tag is on the platform, not how much you
+   * like it. "1girl" and "breasts" are each on one archived pick in six, so
+   * they would hand every anime piece the same bonus and rank nothing among
+   * them — while outweighing "environment", which is on one in twenty-seven.
+   *
+   * Artists and contexts are exempt: there are few of them per batch, and one
+   * deliberate heart on a named artist or a named series is already a signal.
+   */
+  const repeats = Math.max(2, Math.round(likes.length * 0.02));
+  gained.keywords = Object.fromEntries(
+    Object.entries(gained.keywords).filter(
+      ([term]) =>
+        (term in base.keywords || (seen[term] || 0) >= repeats) && corpusShare(term, corpus) <= ceiling
+    )
+  );
 
-  return { keywords: trim(next.keywords), artists: trim(next.artists), contexts: trim(next.contexts), mute: next.mute };
+  /**
+   * Scale what the likes gained into the band the scorer uses, then add.
+   *
+   * affinityFor divides the total by a saturation constant of 6, so a single
+   * term at weight 10 maxes the score by itself. Letting counts accumulate
+   * unscaled is what once pinned 58% of the archive at the ceiling, where
+   * taste became a flat bonus and ranked nothing.
+   */
+  const add = (into, from, { peak, keep }) => {
+    const entries = Object.entries(from)
+      .filter(([, w]) => w > 0)
+      .sort((a, b) => b[1] - a[1])
+      .slice(0, keep);
+    const max = entries.length ? entries[0][1] : 0;
+    const out = { ...into };
+    for (const [term, weight] of entries) {
+      const earned = Math.max(0.25, Math.round((weight / max) * peak * 100) / 100);
+      // Never below what the term already had: a merge adds evidence, and no
+      // batch of likes is a reason to think less of a word than before.
+      out[term] = Math.min(MAX_WEIGHT, Math.max(Number(out[term]) || 0, earned));
+    }
+    return Object.fromEntries(
+      Object.entries(out)
+        .sort((a, b) => b[1] - a[1])
+        .slice(0, keep)
+    );
+  };
+
+  return {
+    keywords: add(base.keywords, gained.keywords, { peak: 2, keep: MAX_TERMS }),
+    // An artist is tripled inside affinityFor, so its peak is a third of a
+    // keyword's to land in the same place.
+    artists: add(base.artists, gained.artists, { peak: 0.7, keep: MAX_TERMS }),
+    contexts: add(base.contexts, gained.contexts, { peak: 3, keep: MAX_TERMS }),
+    sources: { ...(taste.sources || {}) },
+    mute: [...new Set(taste.mute || [])],
+  };
 }
 
 async function main() {
@@ -183,7 +266,10 @@ async function main() {
     return;
   }
 
-  const merged = mergeLikes(current, likes);
+  // Without the archive every word rates rare and the ceiling lets them all
+  // through, so the corpus is built before anything is weighed.
+  const corpus = await buildCorpus();
+  const merged = mergeLikes(current, likes, { corpus });
   if (comment) merged._comment = comment;
 
   await writeFile(tastePath, `${JSON.stringify(merged, null, 2)}\n`);
@@ -191,6 +277,11 @@ async function main() {
     `Merged ${likes.length} like(s): ${Object.keys(merged.artists).length} artists, ` +
       `${Object.keys(merged.keywords).length} keywords, ${Object.keys(merged.contexts).length} contexts.`
   );
+  if (corpus.length) {
+    console.log(`Checked each word against ${corpus.length} past picks for whether it discriminates.`);
+  } else {
+    console.log('No archive to check words against, so every word was taken at face value.');
+  }
 }
 
 if (process.argv[1] && import.meta.url === new URL(`file://${process.argv[1]}`).href) {

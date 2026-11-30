@@ -16,6 +16,7 @@
  */
 
 import { readFile, writeFile } from 'node:fs/promises';
+import { buildCorpus, corpusShare } from './corpus.mjs';
 
 const MAX_WEIGHT = 10;
 const MAX_LIKES = 3000;
@@ -103,25 +104,9 @@ function matchBlock(body) {
   return fenced ? fenced[1] : body;
 }
 
-/**
- * How much of a stream of picks a word would match.
- *
- * A word can be frequent in your likes and still rank nothing, because it is
- * frequent everywhere. "daily" earned a real weight from the likes and then
- * matched 26% of every digest, since Pixiv labels every pick "Daily ranking
- * #N". Frequency in what you like is only half the question; the other half
- * is whether the word tells two pieces apart.
- */
-export function corpusShare(term, corpus) {
-  if (!corpus?.length) return 0;
-  const needle = String(term).toLowerCase();
-  const re = needle.includes(' ')
-    ? null
-    : new RegExp(`(^|[^a-z0-9])${needle.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}([^a-z0-9]|$)`);
-  let hits = 0;
-  for (const text of corpus) if (re ? re.test(text) : text.includes(needle)) hits++;
-  return hits / corpus.length;
-}
+// corpusShare lives in corpus.mjs, shared with the hearts merge; it stays
+// exported here because that is where it was first used.
+export { corpusShare };
 
 export function mergeArtStationLikes(taste, likes, { subjectCount = 10, corpus = [], ceiling = 0.08 } = {}) {
   const next = {
@@ -297,19 +282,8 @@ async function main() {
 
   // The archive, where there is one, is the only honest measure of whether a
   // word discriminates in practice rather than in principle.
-  const corpus = [];
-  try {
-    const dir = new URL('../data/archive/', import.meta.url).pathname;
-    const { readdir } = await import('node:fs/promises');
-    for (const name of (await readdir(dir)).filter((n) => /^\d{4}-\d{2}-\d{2}\.json$/.test(n))) {
-      const day = JSON.parse(await readFile(dir + name, 'utf8'));
-      for (const item of day.items || []) {
-        corpus.push([item.title, item.artist, item.context].filter(Boolean).join(' ').toLowerCase());
-      }
-    }
-  } catch {
-    // No archive is fine: every word then passes, as it did before there was one.
-  }
+  const corpus = await buildCorpus();
+
   if (!likes.length) {
     console.log('No usable likes found; leaving taste.json alone.');
     return;

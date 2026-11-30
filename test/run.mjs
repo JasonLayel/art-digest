@@ -557,23 +557,90 @@ test('likes: merging adds weight without disturbing what was already there', () 
   const before = { keywords: { architecture: 3 }, artists: {}, contexts: {}, mute: ['chibi'] };
   const after = mergeLikes(before, [
     { id: '1', artist: 'u/painterly', context: 'r/Art', title: 'Brutalist tower at dusk', tags: ['architecture', 'concrete'] },
-    { id: '2', artist: 'u/painterly', context: 'r/Art', title: 'Another tower', tags: ['architecture'] },
+    { id: '2', artist: 'u/painterly', context: 'r/Art', title: 'Another tower in concrete', tags: ['architecture', 'concrete'] },
+    { id: '3', artist: 'u/other', context: 'r/Art', title: 'Tower study', tags: ['architecture'] },
   ]);
 
-  assert.equal(after.artists.painterly, 2, 'the same artist twice counts twice, with the u/ stripped');
-  assert.equal(after.contexts['r/Art'], 2);
-  assert.equal(after.keywords.architecture, 5, 'an existing weight is added to, not replaced');
-  assert.equal(after.keywords.concrete, 1, 'one tag, one point');
-  assert.equal(after.keywords.dusk, 0.5, 'one word from a title, half a point');
-  assert.equal(after.keywords.tower, 1, 'and a word in both titles earns both halves');
+  // Weights are scaled into the band the scorer uses rather than counted, so
+  // what is asserted is the ORDER and the ceiling. Raw counts once pinned 58%
+  // of the archive at saturation, where taste ranked nothing at all.
+  assert.ok(after.artists.painterly > 0, 'the same artist still counts, with the u/ stripped');
+  assert.ok(after.artists.painterly > after.artists.other, 'two likes of one artist beat one');
+  assert.ok(after.contexts['r/Art'] > 0);
+  assert.ok(
+    after.keywords.architecture > after.keywords.concrete,
+    'the term on all three leads the one on two'
+  );
+  assert.ok(after.keywords.architecture >= 3, 'and an existing weight is never lowered by a merge');
+  assert.ok(after.keywords.tower > 0, 'a word in every title is learned from titles alone');
+  assert.ok(!('dusk' in after.keywords), 'a word in one title of three is not');
   assert.deepEqual(after.mute, ['chibi'], 'mutes are left alone');
+});
+
+test('likes: a tag that rides on every pick does not become a keyword', () => {
+  // "1girl" and "breasts" sit on roughly one archived pick in six. Earned from
+  // the likes and left in, they handed every anime piece the same bonus and
+  // ranked nothing among them, while outweighing "environment" — which the
+  // 3,000-like import had distilled as the single strongest signal.
+  const corpus = [];
+  for (let i = 0; i < 100; i++) corpus.push(i < 20 ? '1girl solo looking at viewer' : 'forest ruins at dusk');
+  const likes = [];
+  for (let i = 0; i < 10; i++) {
+    likes.push({ id: String(i), artist: `a${i}`, context: 'c', title: 'x', tags: ['1girl', 'ancient temple'] });
+  }
+  const after = mergeLikes({}, likes, { corpus });
+  assert.ok(!('1girl' in after.keywords), `1girl is on 20% of the stream: ${JSON.stringify(after.keywords)}`);
+  assert.ok('ancient temple' in after.keywords, 'a tag that is rare in the stream still gets in');
+});
+
+test('likes: one appearance of a tag is a coincidence, not a preference', () => {
+  // A single heart drags in every tag the piece happened to carry, down to
+  // "鳴潮1000users入り", which is a bookmark count.
+  const after = mergeLikes({}, [
+    { id: '1', artist: 'a', context: 'c', title: 'x', tags: ['鳴潮1000users入り', 'temple'] },
+    { id: '2', artist: 'b', context: 'c', title: 'y', tags: ['temple'] },
+  ]);
+  assert.ok(!('鳴潮1000users入り' in after.keywords), 'a tag seen once stays out');
+  assert.ok('temple' in after.keywords, 'a tag seen twice gets in');
+});
+
+test('likes: merging adds evidence and never demotes what is already there', () => {
+  // 39 hearts once pushed "environment" from 2 down to 1.5 and halved
+  // "forest", because the whole table was rescaled against the new batch's
+  // own maximum. A merge may only ever raise a weight.
+  const before = { keywords: { environment: 2, forest: 1.67, portrait: 0.98 }, artists: { someone: 0.7 }, contexts: {} };
+  const likes = [];
+  for (let i = 0; i < 12; i++) {
+    likes.push({ id: String(i), artist: `new${i}`, context: 'blue archive', title: 'x', tags: ['bloom', 'glow'] });
+  }
+  const after = mergeLikes(before, likes);
+  for (const [term, weight] of Object.entries(before.keywords)) {
+    assert.ok(after.keywords[term] >= weight, `${term}: ${weight} → ${after.keywords[term]}`);
+  }
+  assert.ok(after.artists.someone >= 0.7, 'an existing artist keeps its weight too');
+  assert.ok('blue archive' in after.contexts, 'and the new evidence still lands');
+});
+
+test('likes: a placeholder is not an artist', () => {
+  // Danbooru files unknown artists as "anon", and a bare substring once made
+  // that match four unrelated people.
+  const after = mergeLikes({}, [
+    { id: '1', artist: 'anna anon', context: 'c', title: 'x', tags: [] },
+    { id: '2', artist: 'anon', context: 'c', title: 'x', tags: [] },
+    { id: '3', artist: 'Real Person', context: 'c', title: 'x', tags: [] },
+  ]);
+  assert.ok(!('anon' in after.artists), 'the placeholder itself is refused');
+  assert.ok('anna anon' in after.artists, 'but a real name containing it survives');
+  assert.ok('Real Person' in after.artists);
 });
 
 test('likes: weights and profile size stay bounded however often you like something', () => {
   const many = Array.from({ length: 60 }, (_, i) => ({ id: `n${i}`, artist: 'prolific', context: 'r/Art', title: 'x', tags: ['architecture'] }));
   const after = mergeLikes({ keywords: {}, artists: {}, contexts: {}, mute: [] }, many);
-  assert.equal(after.artists.prolific, 10, 'a weight tops out');
-  assert.equal(after.keywords.architecture, 10);
+  // The bound that matters is not a number but a property: no single term may
+  // saturate the score on its own. affinityFor divides the total by 6.
+  assert.ok(after.artists.prolific * 3 < 3, `an artist at ${after.artists.prolific} is tripled and would dominate`);
+  assert.ok(after.keywords.architecture < 3, `a keyword at ${after.keywords.architecture} would dominate alone`);
   assert.ok(Object.keys(after.keywords).length <= 400);
 });
 
