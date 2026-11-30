@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-11-30T15:33:39.366Z",
+  "generatedAt": "2026-11-30T15:34:57.225Z",
   "windowHours": 48,
-  "totalCollected": 532,
+  "totalCollected": 531,
   "nsfwPolicy": "include",
   "nsfwCount": 9,
   "taste": {
@@ -55,8 +55,8 @@
       "home": "https://www.artstation.com",
       "status": "ok",
       "fetched": 500,
-      "kept": 382,
-      "note": "10 subjects · 112 already shown, skipped",
+      "kept": 381,
+      "note": "10 subjects · 113 already shown, skipped",
       "nsfw": 1,
       "error": null
     }
@@ -158,8 +158,8 @@
         "lying",
         "multiple girls"
       ],
-      "value": 492,
-      "scoreLabel": "score 492 · 456 favourites",
+      "value": 493,
+      "scoreLabel": "score 493 · 457 favourites",
       "postedAt": "2026-11-29T12:18:21.482Z",
       "nsfw": true,
       "context": "enjo kouhai",
@@ -696,8 +696,8 @@
         "cum on body",
         "cum on stomach"
       ],
-      "value": 403,
-      "scoreLabel": "score 403 · 369 favourites",
+      "value": 404,
+      "scoreLabel": "score 404 · 370 favourites",
       "postedAt": "2026-11-29T16:12:44.133Z",
       "nsfw": true,
       "context": "goddess of victory: nikke",
@@ -748,8 +748,8 @@
         "https://cdna.artstation.com/p/assets/covers/images/077/230/946/small/andy-walsh-andy-walsh-thumb.jpg?1718901381",
         "https://cdna.artstation.com/p/assets/covers/images/077/230/946/smaller_square/andy-walsh-andy-walsh-thumb.jpg?1718901381"
       ],
-      "value": 473,
-      "scoreLabel": "#27 most liked for \"ancient temple\"",
+      "value": 471,
+      "scoreLabel": "#29 most liked for \"ancient temple\"",
       "nsfw": false,
       "postedAt": null,
       "context": "ancient temple",
@@ -864,7 +864,8 @@
       "heat": 30,
       "dateKnown": true,
       "affinity": 0,
-      "matched": []
+      "matched": [],
+      "thumbVerified": false
     },
     {
       "id": "artsubject:0XnZx5",
