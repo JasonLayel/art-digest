@@ -9,6 +9,10 @@ on:
         description: 'ArtStation username to probe (blank to skip)'
         required: false
         default: 'jasonlayel'
+      reddit:
+        description: 'Ask each subreddit on its own, slowly, to separate throttling from dead names'
+        required: false
+        default: 'false'
       image_proxy:
         description: 'Test whether a proxy can fetch a blocked Danbooru thumbnail'
         required: false
@@ -61,6 +65,10 @@ jobs:
           # requests, the way PIXIV_SESSION does for Pixiv.
           ARTSTATION_COOKIE: ${{ secrets.ARTSTATION_COOKIE }}
         run: node tools/probe-artstation.mjs "${{ inputs.artstation_user }}"
+
+      - name: Is Reddit refusing us, or is a name dead?
+        if: inputs.reddit == 'true'
+        run: node tools/probe-reddit.mjs
 
       - name: Can a proxy fetch a Danbooru thumbnail?
         if: inputs.image_proxy == 'true'
