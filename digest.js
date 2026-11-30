@@ -8,6 +8,7 @@
   const dayUrl = (date) => `data/archive/${date}.json`;
   const PREFS_KEY = 'artDigest.prefs';
   const LIKES_KEY = 'artDigest.likes';
+  const PENDING_KEY = 'artDigest.pendingProfile'; // a calibration that was never sent
   const REPO = 'JasonLayel/art-digest';
   // Used only by the live top-up below; the real collection happens in CI.
   const LIVE_SUBS = 'Art+DigitalArt+ImaginaryLandscapes+ImaginaryCharacters+ConceptArt';
@@ -142,6 +143,7 @@
     renderGrid();
     renderSources();
     renderLikeBar();
+    renderPending();
     renderHistory();
   }
 
@@ -224,6 +226,64 @@
       home.addEventListener('click', () => showDay(null));
       banner.append(home);
     }
+  }
+
+  /**
+   * A calibration that was finished and never sent.
+   *
+   * Rating has been done three times and arrived none of them: the page says
+   * ratings are stored locally, but finishing a run looks like being done, so
+   * the tab gets closed and the work is lost. A reminder that persists across
+   * visits is the only thing that distinguishes "rated" from "sent".
+   */
+  function renderPending() {
+    const bar = $('pending');
+    let saved = null;
+    try {
+      saved = JSON.parse(localStorage.getItem(PENDING_KEY) || 'null');
+    } catch {
+      /* blocked storage: nothing to remind about */
+    }
+    if (!saved?.payload) {
+      bar.classList.add('hidden');
+      return;
+    }
+    bar.classList.remove('hidden');
+    bar.textContent = '';
+    const days = Math.floor((Date.now() - (saved.at || 0)) / 86_400_000);
+    bar.append(
+      el('span', null, `📋 ${saved.rated || 'Some'} ratings from ${days > 0 ? `${days} day${days === 1 ? '' : 's'} ago` : 'today'} have not been sent yet.`)
+    );
+
+    const copy = el('button', 'chip is-on');
+    copy.type = 'button';
+    copy.textContent = 'Copy them';
+    copy.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(saved.payload);
+        copy.textContent = '✓ Copied — paste to Claude';
+      } catch {
+        copy.textContent = 'Open the page to copy';
+      }
+    });
+    bar.append(copy);
+
+    const open = el('a', 'chip', 'Open ratings');
+    open.href = 'calibrate.html';
+    bar.append(open);
+
+    const done = el('button', 'chip');
+    done.type = 'button';
+    done.textContent = 'Already sent';
+    done.addEventListener('click', () => {
+      try {
+        localStorage.removeItem(PENDING_KEY);
+      } catch {
+        /* nothing to clear */
+      }
+      renderPending();
+    });
+    bar.append(done);
   }
 
   function renderLikeBar() {

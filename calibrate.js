@@ -9,6 +9,10 @@
   const SAMPLE_URL = 'data/calibration.json';
   const LIKES_KEY = 'artDigest.likes'; // written by the gallery, same origin
   const PREFS_KEY = 'artDigest.calibration';
+  // Shared with the gallery, which nags until it is sent or discarded. Rating
+  // has now been done three times without the result ever arriving, because
+  // finishing a run and closing the tab looks exactly like being done.
+  const PENDING_KEY = 'artDigest.pendingProfile';
   const REPO = 'JasonLayel/art-digest';
 
   const $ = (id) => document.getElementById(id);
@@ -430,6 +434,14 @@
         });
       });
       panel.append(share);
+    }
+
+    // Written as soon as the result exists, not when it is sent, because the
+    // run that is never sent is exactly the one worth remembering.
+    try {
+      localStorage.setItem(PENDING_KEY, JSON.stringify({ at: Date.now(), rated: counts.rated, payload }));
+    } catch {
+      /* blocked storage just means no reminder */
     }
 
     const send = el('a', 'send-btn ghost', 'Or open a GitHub issue →');

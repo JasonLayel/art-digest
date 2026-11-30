@@ -631,3 +631,9 @@ body {
   overflow: hidden;
   text-overflow: ellipsis;
 }
+
+/* Unsent ratings: loud enough to be dealt with, not dismissable by accident. */
+.likes.pending {
+  background: color-mix(in srgb, var(--accent) 16%, var(--surface));
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--line));
+}
