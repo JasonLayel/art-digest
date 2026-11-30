@@ -10,7 +10,7 @@
   --accent: #e8489b;
   --artstation: #13aff0;
   --subjects: #7bdcb5;
-  --reddit: #ff4500;
+  --bad: #ff4500;
   --pixiv: #3d9bff;
   --ok: #00e59b;
   --danbooru: #ffc247;
@@ -422,7 +422,7 @@ body {
 .source-report { display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: 0.8rem; color: var(--muted); }
 
 .source-report .ok::before { content: "✓ "; color: var(--ok); }
-.source-report .bad::before { content: "✕ "; color: var(--reddit); }
+.source-report .bad::before { content: "✕ "; color: var(--bad); }
 
 .fine { color: var(--muted); font-size: 0.75rem; margin-top: 10px; }
 .fine code { background: var(--surface); padding: 1px 5px; border-radius: 5px; }
@@ -636,4 +636,20 @@ body {
 .likes.pending {
   background: color-mix(in srgb, var(--accent) 16%, var(--surface));
   border-color: color-mix(in srgb, var(--accent) 45%, var(--line));
+}
+
+.payload-inline {
+  flex-basis: 100%;
+  margin: 8px 0 0;
+  padding: 10px;
+  max-height: 200px;
+  overflow: auto;
+  background: #0d0a12;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  font-size: 0.7rem;
+  white-space: pre-wrap;
+  word-break: break-word;
+  -webkit-user-select: all;
+  user-select: all;
 }

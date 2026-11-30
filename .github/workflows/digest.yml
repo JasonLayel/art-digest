@@ -1,4 +1,4 @@
-# Collects the most popular new digital art (ArtStation, Reddit, Pixiv,
+# Collects the most popular new digital art (ArtStation, Pixiv,
 # DeviantArt) and commits the result to data/, which the widget at
 # /art-digest/ reads.
 #
@@ -38,12 +38,10 @@ jobs:
 
       - name: Collect the digest
         env:
-          # All optional. GitHub's runners are datacenter IPs, which Reddit
-          # throttles hard; with these secrets set
+          # All optional. GitHub's runners are datacenter IPs, where some sources
+          # refuse us outright; with these secrets set
           # the collector uses each site's official API instead of guessing at
           # public endpoints. See art-digest/README.md.
-          REDDIT_CLIENT_ID: ${{ secrets.REDDIT_CLIENT_ID }}
-          REDDIT_CLIENT_SECRET: ${{ secrets.REDDIT_CLIENT_SECRET }}
           # Pixiv only serves its R-18 ranking to a logged-in session.
           PIXIV_SESSION: ${{ secrets.PIXIV_SESSION }}
           # Bluesky's public AppView refuses some datacenter traffic; an app

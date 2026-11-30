@@ -16,7 +16,6 @@
 
   const SOURCE_META = {
     artstation: { label: 'ArtStation', color: 'var(--artstation)' },
-    reddit: { label: 'Reddit', color: 'var(--reddit)' },
     pixiv: { label: 'Pixiv', color: 'var(--pixiv)' },
     danbooru: { label: 'Danbooru', color: 'var(--danbooru)' },
     artsubjects: { label: 'Your subjects', color: 'var(--subjects)' },
@@ -296,12 +295,35 @@
     bar.classList.remove('hidden');
     bar.append(el('span', 'like-count', `${state.likes.length} liked`));
 
-    const send = el('a', 'chip is-on');
+    // Copying comes first. "Teach the digest" opens a GitHub issue, which
+    // needs a working GitHub login in this browser — and when that login
+    // fails there is nothing else, so the hearts simply sit here. Three
+    // rounds of rating have been lost that way.
+    const copy = el('button', 'chip is-on');
+    copy.type = 'button';
+    copy.textContent = 'Copy them';
+    copy.title = 'Puts your likes on the clipboard — paste them to Claude, no sign-in needed';
+    copy.addEventListener('click', async () => {
+      const payload = JSON.stringify({ likes: state.likes }, null, 1);
+      try {
+        await navigator.clipboard.writeText(payload);
+        copy.textContent = '✓ Copied — paste to Claude';
+      } catch {
+        // Clipboard access is refused in plenty of mobile contexts, so put
+        // the text on the page rather than leaving a dead end.
+        copy.textContent = 'Select the text below';
+        const box = el('pre', 'payload-inline', payload);
+        bar.append(box);
+      }
+    });
+    bar.append(copy);
+
+    const send = el('a', 'chip');
     send.href = likesIssueUrl();
     send.target = '_blank';
     send.rel = 'noopener noreferrer';
-    send.textContent = 'Teach the digest →';
-    send.title = 'Opens a prefilled issue; submitting it updates taste.json';
+    send.textContent = 'Or a GitHub issue →';
+    send.title = 'Submitting it updates taste.json automatically, but needs you signed in to GitHub';
     bar.append(send);
 
     const clear = el('button', 'chip');

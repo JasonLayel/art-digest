@@ -1,8 +1,7 @@
 # 🎨 Daily Digital Art Digest
 
 A small widget that collects the most popular **new** digital art from
-**ArtStation**, **Reddit** (two dozen art subreddits), **Pixiv** and
-**Danbooru** — plus ArtStation searched for the subjects you actually like —
+**ArtStation**, **Pixiv** and **Danbooru** — plus ArtStation searched for the subjects you actually like —
 ranks it into one list, and tells your phone when it's ready.
 
 Live page: <https://JasonLayel.github.io/art-digest/>
@@ -13,7 +12,7 @@ Live page: <https://JasonLayel.github.io/art-digest/>
 GitHub Actions (daily)         this repo                     you
 ┌──────────────────┐  commit   ┌──────────────────┐  read   ┌──────────────────┐
 │ collect.mjs      │ ────────► │ data/latest.json │ ──────► │ /art-digest/ page│
-│ 5 sources → rank │           │ data/archive/…   │         │  + 60 days back  │
+│ 4 sources → rank │           │ data/archive/…   │         │  + 60 days back  │
 └────────┬─────────┘           └──────────────────┘         └──────────────────┘
          │  tools/notify.mjs (ntfy)                          ┌──────────────────┐
          └─────────────────────────────────────────────────► │ your phone       │
@@ -47,78 +46,9 @@ static page with no server, no build and no API keys.
 | Source | Endpoint | Popularity signal |
 | --- | --- | --- |
 | ArtStation | community trending explore feed | position in the trending feed (the feed carries no like counts, and no dates either — see below) |
-| Reddit | `top?t=day` across the subreddits below | upvotes, or feed position on the Atom fallback |
 | Pixiv | daily illustration ranking (plus the R-18 ranking with a session cookie) | bookmarks |
 | Danbooru | `order:score age:1d` | score and favourites |
 | Your subjects | ArtStation search, `sorting=likes`, one query per subject | position among the most-liked for that subject |
-
-### Why Reddit keeps losing subreddits
-
-Reddit throttles anonymous datacenter traffic, and it shows: across the last
-thirty days **6.7 subreddits a day** were dropped to HTTP 429, on 29 of those
-30 days. The ones in the taste profile suffer most — r/ImaginaryCityscapes was
-dropped on 36 of 61 days.
-
-Worse, the loss was not spread evenly. Subreddits were grouped in a fixed
-order, Reddit throttles harder the deeper into a burst a request arrives, and
-so the tail of the list always met the angriest Reddit. Across 64 days
-r/ImaginaryWildlands was dropped on 37 of them and r/ImaginaryCityscapes on
-36 — **neither ever produced a single pick**, while both sit in the taste
-profile. That was the schedule, not the subreddits. The order now rotates by
-the day, so every name gets an early slot about as often as any other.
-
-The collector also prefers an authenticated route, falling back to the public
-JSON and then the Atom feed. It just has no credentials. Giving it some lifts
-the ceiling the rotation can only share out more fairly:
-
-1. Create a **script** app at <https://www.reddit.com/prefs/apps> (free).
-2. Add the repository secrets `REDDIT_CLIENT_ID` and `REDDIT_CLIENT_SECRET`.
-
-That lifts the ceiling from "whatever Reddit feels like serving an anonymous
-runner" to roughly 100 requests a minute, and the drops largely stop.
-
-### Subreddits
-
-Fetched as one multireddit request per group of nine. Reddit rate-limits by
-request count, so the number of requests matters more than their size.
-
-Groups go out breadth-first: every group is asked for once before any group is
-asked for twice. Depth-first meant that isolating one bad name early in the
-list could spend the whole budget, and the subreddits at the end were dropped
-without ever being requested — a scheduling accident that read as a judgement
-about those subreddits.
-
-The two failure modes are handled differently:
-
-- **404** — a name in the group is gone. The group is halved and each half
-  retried until the bad name is alone, then dropped and reported.
-- **429 or worse** — usually Reddit refusing traffic, so the *same* group is
-  retried after a pause; splitting first would only send more requests, which
-  is what once made 14 live subreddits look dead. If the retry doesn't clear
-  it either, it is one subreddit refusing rather than all of Reddit, and the
-  group is halved to find it.
-
-Every drop is reported in the digest with its reason, and the run is capped at
-30 requests and four minutes.
-
-r/battlemaps is not in the list: it answers `429` to every anonymous feed
-request, and isolating it costs enough requests to starve the groups behind it.
-Reddit OAuth credentials may reach it — add it back with
-`ART_DIGEST_EXTRA_SUBS=battlemaps` if you set them.
-
-| Group | Subreddits |
-| --- | --- |
-| Fine art | r/Art, r/DigitalArt, r/painting, r/ImaginaryBestOf |
-| Concept art | r/ConceptArt, r/SpecArt, r/SciFiArt, r/FantasyArt, r/ImaginaryTechnology, r/ImaginaryArchitecture |
-| Tabletop & character art | r/characterdrawing, r/DnD, r/DungeonsAndDragons, r/Pathfinder_RPG, r/Warhammer40k |
-| Fandom | r/FanArt, r/ImaginaryCharacters, r/ImaginaryMonsters, r/ImaginaryWesteros, r/AnimeSketch, r/awwnime |
-| Worlds | r/ImaginaryLandscapes, r/ImaginaryCityscapes, r/ImaginaryMythology, r/ImaginaryWildlands |
-| Adult art | r/rule34, r/hentai, r/ecchi |
-
-`ART_DIGEST_EXTRA_SUBS=foo,bar` adds to this list; `ART_DIGEST_SUBS=foo,bar`
-replaces it entirely. Within Reddit's share of the digest, each subreddit gets a
-pick before any subreddit gets a second one, so r/Art can't crowd out the
-niche ones.
 
 ### Adult work
 
@@ -142,7 +72,6 @@ What each source actually returns:
 
 | Source | Adult work |
 | --- | --- |
-| Reddit | `over_18` posts included and flagged. On the Atom fallback the flag comes from the feed's nsfw category, which is less reliable than the JSON API's |
 | Danbooru | `questionable` and `explicit` ratings flagged |
 | ArtStation | adult work is flagged, but the logged-out explore feed rarely carries any |
 | Pixiv | the R-18 ranking is only served to a logged-in session — set `PIXIV_SESSION` to your own `PHPSESSID` cookie to include it |
@@ -163,7 +92,6 @@ differently from a home connection:
 | Pixiv | works (all-ages ranking only) |
 | ArtStation | works |
 | Danbooru | works |
-| Reddit | the JSON API answers `403 Blocked`; the collector falls back to the Atom feed, which works but has no vote counts. Set `REDDIT_CLIENT_ID` / `REDDIT_CLIENT_SECRET` (a *script* app at <https://www.reddit.com/prefs/apps>) to get the real API and real upvote counts |
 
 Both are repository secrets (*Settings → Secrets and variables → Actions*) and
 both are optional — the digest ships with whatever sources answer.
@@ -176,6 +104,27 @@ reader does not: a CDN that refuses a datacenter will serve a browser or
 Gmail's proxy perfectly well. So a candidate that fails verification is marked
 `thumbVerified: false` and shipped anyway rather than dropped — dropping it is
 what quietly cost every Danbooru image for four days.
+
+### Reddit, and why it is gone
+
+Reddit answered nothing for ten consecutive days. A probe settled it: a
+**single slow request for one subreddit returns 403** — from a browser
+user-agent and a declared bot one alike. 403 is "not you"; 429 would have been
+"too fast". So the pacing, the grouping, and the daily rotation added to share
+the losses out fairly were all answering a question Reddit was not asking. It
+blocks GitHub's runners outright.
+
+Credentials would still work, but Reddit's own app-creation form refuses to
+complete from here. The collector no longer asks: the subreddit list, the
+multireddit harvester with its budget, retries and halving, both normalizers
+and the OAuth exchange are all removed, along with the `r/` entries in
+`taste.json`, which could no longer match anything.
+
+**A browser is not blocked — only the runner is.** `digest.js` still carries a
+client-side Reddit pull that it uses when the collected feed goes stale, and
+it works. If Reddit content is wanted back, running that on every visit rather
+than only on a stale feed is the way in; it would live in the page rather than
+the archive, so it would not reach the RSS feed or the history.
 
 ### What ArtStation will and will not tell us
 
@@ -332,7 +281,6 @@ and only 3.6% matched on subject. Two sources told the story —
 
 | | picks | matched the profile |
 | --- | --- | --- |
-| Reddit | 391 | 60 (15%) |
 | ArtStation | 388 | 41 (11%) |
 | Pixiv | 378 | 1 (0%) |
 | Danbooru | 306 | 0 (0%) |

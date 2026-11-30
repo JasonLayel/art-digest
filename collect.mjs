@@ -2,7 +2,7 @@
 /**
  * Digital Art Digest — collector.
  *
- * Pulls the most popular *new* digital art from ArtStation, Reddit, Pixiv and
+ * Pulls the most popular *new* digital art from ArtStation, Pixiv and
  * and Danbooru, normalizes every post into one shape, ranks them across sources
  * and writes:
  *
@@ -16,10 +16,8 @@
  * Env knobs (all optional):
  *   ART_DIGEST_LIMIT          how many items to keep       (default 36)
  *   ART_DIGEST_WINDOW_HOURS   "new" cutoff                 (default 48)
- *   ART_DIGEST_SUBS           comma-separated subreddits
  *   ART_DIGEST_OUT            output directory             (default ./data)
  *   ART_DIGEST_PIXIV_PROXY    host that re-serves i.pximg.net thumbnails
- *   REDDIT_CLIENT_ID/SECRET   use Reddit's OAuth API instead of the public JSON
  */
 
 import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
@@ -29,84 +27,70 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 const HERE = dirname(fileURLToPath(import.meta.url));
 
 /**
- * The subreddits to read, grouped for legibility only — they are fetched
- * together. Replace the whole set with ART_DIGEST_SUBS, or keep these and add
- * to them with ART_DIGEST_EXTRA_SUBS (both comma-separated). A subreddit that
- * does not exist or has gone private is dropped and named in the digest, so a
- * bad entry never costs the rest of the list.
+ * ArtStation asset URLs carry the render size as the second-to-last path
+ * segment (.../20260910144737/smaller_square/piece.jpg), so a bigger version
+ * of a cover is one substitution away.
  */
-export const DEFAULT_SUBS = {
-  'fine art': ['Art', 'DigitalArt', 'painting', 'ImaginaryBestOf'],
-  'concept art': ['ConceptArt', 'SpecArt', 'SciFiArt', 'FantasyArt', 'ImaginaryTechnology', 'ImaginaryArchitecture'],
-  // r/battlemaps is deliberately absent: it answers 429 to anonymous feed
-  // requests every time, and hunting for it costs enough requests to starve
-  // the groups behind it. Reddit OAuth credentials may reach it — add it back
-  // with ART_DIGEST_EXTRA_SUBS if you set them.
-  'tabletop & character art': ['characterdrawing', 'DnD', 'DungeonsAndDragons', 'Pathfinder_RPG', 'Warhammer40k'],
-  fandom: ['FanArt', 'ImaginaryCharacters', 'ImaginaryMonsters', 'ImaginaryWesteros', 'AnimeSketch', 'awwnime'],
-  worlds: ['ImaginaryLandscapes', 'ImaginaryCityscapes', 'ImaginaryMythology', 'ImaginaryWildlands'],
-  // Adult art competes on the same terms as everything else: no boost, no
-  // penalty, and the same one-pick-per-subreddit rotation. It reaches the
-  // digest when its top post out-scores the other subreddits' top posts.
-  'adult art': ['rule34', 'hentai', 'ecchi'],
-};
-
-/**
- * Subreddits whose every post is adult, whatever the feed says. Reddit's Atom
- * feed does not reliably carry the nsfw category, so a post from one of these
- * would otherwise be labelled SFW and slip past the widget's SFW filter.
- */
-export const ADULT_SUBS = new Set(
-  (DEFAULT_SUBS['adult art'] || []).map((sub) => sub.toLowerCase())
-);
-
-const splitList = (value) => (value || '').split(',').map((s) => s.trim()).filter(Boolean);
-
-const CONFIG = {
-  limit: int(process.env.ART_DIGEST_LIMIT, 36),
-  windowHours: int(process.env.ART_DIGEST_WINDOW_HOURS, 48),
-  outDir: resolve(process.env.ART_DIGEST_OUT || join(HERE, 'data')),
-  subs: [
-    ...new Set([
-      ...(process.env.ART_DIGEST_SUBS ? splitList(process.env.ART_DIGEST_SUBS) : Object.values(DEFAULT_SUBS).flat()),
-      ...splitList(process.env.ART_DIGEST_EXTRA_SUBS),
-    ]),
-  ],
-  sources: splitList(process.env.ART_DIGEST_SOURCES),
-  // What to ask ArtStation for by name. Search is the only filter it honours,
-  // so these decide whether architecture and 3D character work reach the
-  // digest at all.
-  artstationSubjects: splitList(process.env.ART_DIGEST_SUBJECTS),
-  // How many heat points a perfect taste match is worth. Popularity still
-  // leads on a wide gap; raise this to let taste win more often.
-  tasteWeight: int(process.env.ART_DIGEST_TASTE_WEIGHT, 40),
-  adultSubs: new Set([
-    ...ADULT_SUBS,
-    ...splitList(process.env.ART_DIGEST_NSFW_SUBS).map((sub) => sub.toLowerCase()),
-  ]),
-  // include (default) | exclude | only. Adult work is kept and flagged rather
-  // than dropped; the widget and the email label it, and can filter on it.
-  nsfw: (process.env.ART_DIGEST_NSFW || 'include').trim().toLowerCase(),
-  // i.pximg.net refuses hotlinks, so thumbnails go through a mirror that adds
-  // the Referer Pixiv wants. Set to "" to drop Pixiv thumbnails entirely.
-  pixivProxy: process.env.ART_DIGEST_PIXIV_PROXY ?? 'https://i.pixiv.re',
-  // Pixiv only serves its R-18 ranking to a logged-in session; paste your own
-  // PHPSESSID cookie here (as a secret) to include it.
-  pixivSession: process.env.PIXIV_SESSION || '',
-  siteUrl: process.env.ART_DIGEST_SITE || 'https://JasonLayel.github.io/art-digest/',
-};
-
-const BROWSER_UA =
-  'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36';
-const BOT_UA = 'art-digest/1.0 (+https://github.com/JasonLayel/art-digest)';
-
-/* ------------------------------------------------------------------ utils */
-
-function int(value, fallback) {
-  const n = Number.parseInt(value ?? '', 10);
-  return Number.isFinite(n) && n > 0 ? n : fallback;
+const AS_SIZES = ['micro_square', 'smaller_square', 'small_square', 'small', 'medium', 'large'];
+export function artstationSize(url, size) {
+  if (!url) return '';
+  return url.replace(
+    new RegExp(`/(${AS_SIZES.join('|')})/([^/]+)$`),
+    (match, _found, file) => `/${size}/${file}`
+  );
 }
 
+/**
+ * Adult work is flagged at the source rather than dropped there, so the policy
+ * lives in one place: "include" (default) keeps everything, "exclude" drops the
+ * flagged items, "only" keeps just those.
+ */
+export function applyNsfwPolicy(items, mode = 'include') {
+  if (mode === 'exclude') return items.filter((item) => !item.nsfw);
+  if (mode === 'only') return items.filter((item) => item.nsfw);
+  return items;
+}
+
+/**
+ * A trimmed view of a raw row, recorded only when a source returns rows but
+ * none survive normalizing — which means the site changed its response shape
+ * and the digest needs a fix. Without it that failure is invisible.
+ */
+export function sampleShape(row, depth = 1) {
+  if (row == null || typeof row !== 'object') return row;
+  const out = {};
+  for (const [key, value] of Object.entries(row).slice(0, 40)) {
+    if (value && typeof value === 'object' && !Array.isArray(value)) {
+      out[key] = depth > 0 ? sampleShape(value, depth - 1) : '{…}';
+    } else if (Array.isArray(value)) {
+      out[key] = `[${value.length}]`;
+    } else if (typeof value === 'string') {
+      out[key] = value.length > 80 ? `${value.slice(0, 80)}…` : value;
+    } else {
+      out[key] = value;
+    }
+  }
+  return out;
+}
+
+const clean = (s = '') => decodeEntities(String(s)).replace(/\s+/g, ' ').trim();
+const compact = (n) =>
+  n >= 1_000_000 ? `${(n / 1e6).toFixed(1)}M` : n >= 1000 ? `${(n / 1000).toFixed(1)}k` : String(n);
+const https = (url) => (url ? String(url).replace(/^http:\/\//i, 'https://') : '');
+const iso = (seconds) =>
+  Number.isFinite(seconds) ? new Date(seconds * 1000).toISOString() : null;
+const decodeEntities = (s = '') =>
+  s
+    .replace(/&amp;/g, '&')
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&quot;/g, '"')
+    .replace(/&#0?39;|&apos;/g, "'")
+    .replace(/&#x27;/gi, "'")
+    .replace(/&nbsp;/g, ' ');
+
+/** First non-empty value among several candidate paths. */
+const pick = (...values) => values.find((v) => typeof v === 'string' && v.trim()) || '';
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 /** GET with a timeout and one retry on transient failures. */
@@ -148,392 +132,25 @@ async function getFirst(urls, options) {
   throw new Error(errors.join(' | '));
 }
 
-const decodeEntities = (s = '') =>
-  s
-    .replace(/&amp;/g, '&')
-    .replace(/&lt;/g, '<')
-    .replace(/&gt;/g, '>')
-    .replace(/&quot;/g, '"')
-    .replace(/&#0?39;|&apos;/g, "'")
-    .replace(/&#x27;/gi, "'")
-    .replace(/&nbsp;/g, ' ');
-
-const clean = (s = '') => decodeEntities(String(s)).replace(/\s+/g, ' ').trim();
-
-const https = (url) => (url ? String(url).replace(/^http:\/\//i, 'https://') : '');
-
-const iso = (seconds) =>
-  Number.isFinite(seconds) ? new Date(seconds * 1000).toISOString() : null;
-
-const compact = (n) =>
-  n >= 1_000_000 ? `${(n / 1e6).toFixed(1)}M` : n >= 1000 ? `${(n / 1000).toFixed(1)}k` : String(n);
-
-/**
- * A trimmed view of a raw row, recorded only when a source returns rows but
- * none survive normalizing — which means the site changed its response shape
- * and the digest needs a fix. Without it that failure is invisible.
+/*
+ * Reddit is gone, and this is where it was.
+ *
+ * It answered nothing for ten consecutive days. A probe settled why: a single
+ * slow request for one subreddit returns 403, from a browser user-agent and a
+ * declared bot one alike. 403 is "not you"; 429 would have been "too fast".
+ * So the pacing, the grouping, and the daily rotation added to share the
+ * losses out fairly were all answering a question Reddit was not asking — it
+ * blocks GitHub's runners outright.
+ *
+ * Credentials would still work, but Reddit's own app form refuses to create
+ * one from here. Removed with it: the subreddit list, the multireddit
+ * harvester with its budget, retries and halving, both normalizers, and the
+ * OAuth token exchange.
+ *
+ * Worth knowing if this is revisited: a BROWSER reaches Reddit perfectly
+ * well — only the runner is blocked — and the gallery already carries a
+ * client-side Reddit pull for when the feed goes stale.
  */
-export function sampleShape(row, depth = 1) {
-  if (row == null || typeof row !== 'object') return row;
-  const out = {};
-  for (const [key, value] of Object.entries(row).slice(0, 40)) {
-    if (value && typeof value === 'object' && !Array.isArray(value)) {
-      out[key] = depth > 0 ? sampleShape(value, depth - 1) : '{…}';
-    } else if (Array.isArray(value)) {
-      out[key] = `[${value.length}]`;
-    } else if (typeof value === 'string') {
-      out[key] = value.length > 80 ? `${value.slice(0, 80)}…` : value;
-    } else {
-      out[key] = value;
-    }
-  }
-  return out;
-}
-
-/** First non-empty value among several candidate paths. */
-const pick = (...values) => values.find((v) => typeof v === 'string' && v.trim()) || '';
-
-/**
- * Adult work is flagged at the source rather than dropped there, so the policy
- * lives in one place: "include" (default) keeps everything, "exclude" drops the
- * flagged items, "only" keeps just those.
- */
-export function applyNsfwPolicy(items, mode = 'include') {
-  if (mode === 'exclude') return items.filter((item) => !item.nsfw);
-  if (mode === 'only') return items.filter((item) => item.nsfw);
-  return items;
-}
-
-/* ---------------------------------------------------------------- sources */
-
-/** Reddit: top posts of the day across the art subreddits. */
-export function normalizeReddit(payload, subreddit = '', { adultSubs = ADULT_SUBS } = {}) {
-  const children = payload?.data?.children ?? [];
-  return children
-    .map((child) => child?.data)
-    .filter(Boolean)
-    .filter((p) => !p.stickied && !p.is_self)
-    .map((p) => {
-      const preview = p.preview?.images?.[0];
-      const image =
-        https(decodeEntities(preview?.source?.url || '')) ||
-        (/\.(jpe?g|png|gif|webp)$/i.test(p.url_overridden_by_dest || '') ? https(p.url_overridden_by_dest) : '');
-      const thumb =
-        https(decodeEntities(preview?.resolutions?.slice(-2)[0]?.url || '')) ||
-        (/^https?:/.test(p.thumbnail || '') ? https(p.thumbnail) : '') ||
-        image;
-      return {
-        id: `reddit:${p.id}`,
-        source: 'reddit',
-        title: clean(p.title) || 'Untitled',
-        artist: clean(p.author ? `u/${p.author}` : ''),
-        artistUrl: p.author ? `https://www.reddit.com/user/${p.author}` : '',
-        url: `https://www.reddit.com${p.permalink}`,
-        image,
-        thumb,
-        tags: [p.link_flair_text].filter(Boolean).map(String),
-        value: Number(p.score) || 0,
-        scoreLabel: `${compact(Number(p.score) || 0)} upvotes`,
-        postedAt: iso(p.created_utc),
-        nsfw: Boolean(p.over_18) || adultSubs.has(String(p.subreddit || subreddit).toLowerCase()),
-        context: clean(p.subreddit_name_prefixed || (subreddit && `r/${subreddit}`) || ''),
-      };
-    })
-    .filter((item) => item.image || item.thumb);
-}
-
-/**
- * Reddit's Atom feed, used when the JSON API refuses the request — which it
- * does from datacenter IPs like GitHub's runners. The feed is ordered by top
- * of the day but carries no vote counts, so position is the only signal.
- */
-export function normalizeRedditRss(xml, subreddit = '', { adultSubs = ADULT_SUBS } = {}) {
-  const entries = String(xml).split(/<entry>/).slice(1).map((b) => b.split(/<\/entry>/)[0]);
-  const tag = (block, name) => {
-    const m = block.match(new RegExp(`<${name}[^>]*>([\\s\\S]*?)</${name}>`, 'i'));
-    return m ? clean(m[1].replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1')) : '';
-  };
-
-  return entries
-    .map((block, index) => {
-      const html = decodeEntities(
-        (block.match(/<content[^>]*>([\s\S]*?)<\/content>/i) || [])[1] || ''
-      );
-      const image = (html.match(/<img[^>]+src="([^"]+)"/i) || [])[1] || '';
-      const link = (block.match(/<link[^>]+href="([^"]+)"/i) || [])[1] || '';
-      const author = tag(block, 'name').replace(/^\/u\//, '');
-      const id = (tag(block, 'id').match(/t3_(\w+)/) || [])[1] || String(index);
-      // A multireddit feed tags every entry with the subreddit it came from.
-      const categories = [...block.matchAll(/<category[^>]+term="([^"]+)"/gi)].map((m) => m[1]);
-      const sub =
-        subreddit ||
-        categories.find((term) => !/^nsfw$/i.test(term)) ||
-        (link.match(/reddit\.com\/r\/([^/]+)/i) || [])[1] ||
-        '';
-      return {
-        id: `reddit:${id}`,
-        source: 'reddit',
-        title: tag(block, 'title') || 'Untitled',
-        artist: author ? `u/${author}` : '',
-        artistUrl: author ? `https://www.reddit.com/user/${author}` : '',
-        url: https(decodeEntities(link)),
-        image: https(decodeEntities(image)),
-        thumb: https(decodeEntities(image)),
-        value: Math.max(1, entries.length - index),
-        scoreLabel: `#${index + 1} top today${sub ? ` in r/${sub}` : ''}`,
-        // The feed's nsfw category is the only per-post signal here and it is
-        // not always present, so an adult subreddit settles it by itself.
-        nsfw:
-          adultSubs.has(sub.toLowerCase()) ||
-          categories.some((term) => /^nsfw$/i.test(term)) ||
-          /\bnsfw\b/i.test(tag(block, 'title')),
-        postedAt: (() => {
-          const d = new Date(tag(block, 'updated') || tag(block, 'published'));
-          return Number.isNaN(d.valueOf()) ? null : d.toISOString();
-        })(),
-        context: sub ? `r/${sub}` : '',
-      };
-    })
-    .filter((item) => item.url && item.image);
-}
-
-/** App-only OAuth token, when repository secrets provide credentials. */
-async function redditToken() {
-  if (!process.env.REDDIT_CLIENT_ID || !process.env.REDDIT_CLIENT_SECRET) return null;
-  const auth = Buffer.from(
-    `${process.env.REDDIT_CLIENT_ID}:${process.env.REDDIT_CLIENT_SECRET}`
-  ).toString('base64');
-  try {
-    const res = await fetch('https://www.reddit.com/api/v1/access_token', {
-      method: 'POST',
-      headers: {
-        Authorization: `Basic ${auth}`,
-        'Content-Type': 'application/x-www-form-urlencoded',
-        'User-Agent': BOT_UA,
-      },
-      body: 'grant_type=client_credentials',
-      signal: AbortSignal.timeout(25_000),
-    });
-    if (!res.ok) return null;
-    return (await res.json()).access_token || null;
-  } catch {
-    return null;
-  }
-}
-
-/**
- * Subreddits are asked for in one multireddit request per group. A group that
- * fails is halved and each half retried, so a name that is misspelled, private
- * or banned is isolated in a handful of requests — rather than one request per
- * subreddit, which Reddit throttles hard enough to look like 14 dead subs.
- */
-export const REDDIT_DEFAULTS = {
-  // Reddit rate-limits by request count, so the whole list goes out in three
-  // multireddit requests rather than many small ones.
-  groupSize: 9,
-  budget: 36,
-  pause: 5000,
-  backoff: 20_000,
-  retries: 1,
-  // A request budget bounds how many times Reddit is asked, but not how long
-  // each one takes, so the search also runs against a clock.
-  deadlineMs: 240_000,
-};
-
-export async function harvestSubreddits(subs, run, options = {}) {
-  const { groupSize, budget, pause, backoff, retries, deadlineMs, rotateBy = 0, now = () => Date.now() } = {
-    ...REDDIT_DEFAULTS,
-    ...options,
-  };
-  const startedAt = now();
-  const items = [];
-  const dropped = [];
-  const errors = [];
-  let fetched = 0;
-  let requests = 0;
-  let spent = false;
-
-  // Every drop says why, so a run distinguishes a name worth deleting from the
-  // list from one that merely lost a race with Reddit's rate limiter.
-  const drop = (subs, reason) => dropped.push(...subs.map((sub) => `r/${sub} (${reason})`));
-
-  const attempt = async (group) => {
-    if (requests >= budget || now() - startedAt > deadlineMs) {
-      spent = true;
-      return { ok: false, spent: true };
-    }
-    requests++;
-    try {
-      const result = await run(group);
-      items.push(...result.items);
-      fetched += result.fetched;
-      return { ok: true };
-    } catch (err) {
-      errors.push(`${group.length === 1 ? `r/${group[0]}` : `${group.length} subs`}: ${err.message}`);
-      return { ok: false, status: err.status };
-    }
-  };
-
-  const halve = (group, tries) => {
-    const mid = Math.ceil(group.length / 2);
-    return [
-      { subs: group.slice(0, mid), tries },
-      { subs: group.slice(mid), tries },
-    ];
-  };
-
-  /**
-   * Breadth-first, one pass at a time: every group is asked for once before any
-   * group is asked for twice. Depth-first meant that isolating one bad name
-   * early in the list could spend the whole budget, and the subreddits at the
-   * end were dropped without ever being requested — which is a scheduling
-   * accident, not a judgement about those subreddits.
-   *
-   * Within a pass, a 404 means a name in the group is gone, so halve it and
-   * find the name. Anything else — 429 above all — usually means Reddit is
-   * refusing traffic, where splitting would only send more of it, so the same
-   * group is asked again next pass. When the retries run out it is one
-   * subreddit refusing rather than all of Reddit, and halving finds that too.
-   */
-  // Rotate the order before grouping, so the same names are not always last.
-  //
-  // Reddit throttles harder the further into a burst a request arrives, and
-  // chunking a fixed list meant the tail met a Reddit that had already seen
-  // twenty. Over 64 days that was not bad luck, it was a policy:
-  // r/ImaginaryWildlands was dropped on 37 days, r/ImaginaryCityscapes on 36,
-  // and neither ever produced a single pick — while both sit in the taste
-  // profile. Rotating by the day turns "these names never appear" into
-  // "every name gets an early slot about as often as any other".
-  const ordered = subs.length ? [...subs.slice(rotateBy % subs.length), ...subs.slice(0, rotateBy % subs.length)] : [];
-
-  let pending = [];
-  for (let i = 0; i < ordered.length; i += groupSize) {
-    pending.push({ subs: ordered.slice(i, i + groupSize), tries: 0 });
-  }
-
-  while (pending.length) {
-    const next = [];
-    for (const job of pending) {
-      const result = await attempt(job.subs);
-      if (result.ok) continue;
-      if (result.spent) {
-        drop(job.subs, 'budget spent');
-        continue;
-      }
-      if (result.status === 404) {
-        // The one answer that is final: either a name in here is gone, or this
-        // name is.
-        if (job.subs.length > 1) next.push(...halve(job.subs, 0));
-        else drop(job.subs, 'not found');
-      } else if (job.tries < retries) {
-        next.push({ subs: job.subs, tries: job.tries + 1 });
-      } else if (job.subs.length > 1) {
-        // Past its retries, so this is isolation rather than throttling: the
-        // halves inherit the spent retries instead of each buying another
-        // round, which roughly halves the cost of finding the bad name.
-        next.push(...halve(job.subs, retries));
-      } else {
-        drop(job.subs, `unreachable${result.status ? ` (${result.status})` : ''}`);
-      }
-      await sleep(pause);
-    }
-    pending = next;
-    // Anything left is being retried or hunted down; give Reddit a breather
-    // between passes rather than between every failure.
-    if (pending.length) await sleep(backoff);
-  }
-
-  return { items, fetched, dropped, errors, requests, budgetSpent: spent, elapsedMs: now() - startedAt };
-}
-
-async function collectReddit(cfg) {
-  const token = await redditToken();
-
-  // Reddit turns away unauthenticated datacenter traffic, and not always the
-  // same way, so try the richest route first and fall back to the Atom feed.
-  const routes = [
-    token && {
-      name: 'oauth',
-      run: (subs) =>
-        get(`https://oauth.reddit.com/r/${subs.join('+')}/top.json?t=day&limit=100&raw_json=1`, {
-          headers: { Authorization: `Bearer ${token}` },
-        }).then((payload) => ({
-          items: normalizeReddit(payload, '', { adultSubs: cfg.adultSubs }),
-          fetched: payload?.data?.children?.length ?? 0,
-        })),
-    },
-    {
-      name: 'public json',
-      run: (subs) =>
-        get(`https://www.reddit.com/r/${subs.join('+')}/top.json?t=day&limit=100&raw_json=1`, {
-          headers: { 'User-Agent': BROWSER_UA },
-          attempts: 2,
-        }).then((payload) => ({
-          items: normalizeReddit(payload, '', { adultSubs: cfg.adultSubs }),
-          fetched: payload?.data?.children?.length ?? 0,
-        })),
-    },
-    {
-      name: 'atom feed',
-      run: (subs) =>
-        get(`https://www.reddit.com/r/${subs.join('+')}/top.rss?t=day&limit=100`, {
-          as: 'text',
-          headers: { 'User-Agent': BROWSER_UA, Accept: 'application/atom+xml,text/xml' },
-          attempts: 2,
-        }).then((xml) => ({
-          items: normalizeRedditRss(xml, '', { adultSubs: cfg.adultSubs }),
-          fetched: (String(xml).match(/<entry>/g) || []).length,
-        })),
-    },
-  ].filter(Boolean);
-
-  // Settle on a route with the first group, then reuse it for the rest.
-  let working = null;
-  const run = async (subs) => {
-    if (working) return working.run(subs);
-    let lastError;
-    for (const route of routes) {
-      try {
-        const result = await route.run(subs);
-        working = route;
-        return result;
-      } catch (err) {
-        lastError = err;
-      }
-    }
-    throw lastError;
-  };
-
-  // A different starting point each day, so no name is permanently last.
-  const dayNumber = Math.floor(Date.now() / 86_400_000);
-  const harvest = await harvestSubreddits(cfg.subs, run, { rotateBy: dayNumber });
-  if (!harvest.items.length) throw new Error(harvest.errors.slice(0, 3).join(' | ') || 'no posts returned');
-
-  return {
-    items: harvest.items,
-    fetched: harvest.fetched,
-    note: [
-      working && working.name !== 'oauth' ? `via ${working.name}` : '',
-      `${harvest.requests} requests`,
-      harvest.dropped.length ? `dropped ${harvest.dropped.join(', ')}` : '',
-      harvest.budgetSpent ? 'request budget spent' : '',
-    ].filter(Boolean).join(' · '),
-  };
-}
-
-/**
- * ArtStation asset URLs carry the render size as the second-to-last path
- * segment (.../20260910144737/smaller_square/piece.jpg), so a bigger version
- * of a cover is one substitution away.
- */
-const AS_SIZES = ['micro_square', 'smaller_square', 'small_square', 'small', 'medium', 'large'];
-export function artstationSize(url, size) {
-  if (!url) return '';
-  return url.replace(
-    new RegExp(`/(${AS_SIZES.join('|')})/([^/]+)$`),
-    (match, _found, file) => `/${size}/${file}`
-  );
-}
 
 /**
  * ArtStation: the community "trending" explore feed.
@@ -974,7 +591,6 @@ export async function collectArtStationSubjects(cfg, { search = null, seen = new
 
 export const SOURCES = [
   { id: 'artstation', label: 'ArtStation', home: 'https://www.artstation.com', collect: collectArtStation },
-  { id: 'reddit', label: 'Reddit', home: 'https://www.reddit.com', collect: collectReddit },
   { id: 'pixiv', label: 'Pixiv', home: 'https://www.pixiv.net', collect: collectPixiv },
   { id: 'danbooru', label: 'Danbooru', home: 'https://danbooru.donmai.us', collect: collectDanbooru },
   { id: 'artsubjects', label: 'ArtStation subjects', home: 'https://www.artstation.com', collect: collectArtStationSubjects },
