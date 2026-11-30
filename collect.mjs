@@ -26,71 +26,45 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 
-/**
- * ArtStation asset URLs carry the render size as the second-to-last path
- * segment (.../20260910144737/smaller_square/piece.jpg), so a bigger version
- * of a cover is one substitution away.
- */
-const AS_SIZES = ['micro_square', 'smaller_square', 'small_square', 'small', 'medium', 'large'];
-export function artstationSize(url, size) {
-  if (!url) return '';
-  return url.replace(
-    new RegExp(`/(${AS_SIZES.join('|')})/([^/]+)$`),
-    (match, _found, file) => `/${size}/${file}`
-  );
+
+
+const splitList = (value) => (value || '').split(',').map((s) => s.trim()).filter(Boolean);
+
+const CONFIG = {
+  limit: int(process.env.ART_DIGEST_LIMIT, 36),
+  windowHours: int(process.env.ART_DIGEST_WINDOW_HOURS, 48),
+  outDir: resolve(process.env.ART_DIGEST_OUT || join(HERE, 'data')),
+  sources: splitList(process.env.ART_DIGEST_SOURCES),
+  // What to ask ArtStation for by name. Search is the only filter it honours,
+  // so these decide whether architecture and 3D character work reach the
+  // digest at all.
+  artstationSubjects: splitList(process.env.ART_DIGEST_SUBJECTS),
+  // How many heat points a perfect taste match is worth. Popularity still
+  // leads on a wide gap; raise this to let taste win more often.
+  tasteWeight: int(process.env.ART_DIGEST_TASTE_WEIGHT, 40),
+  // include (default) | exclude | only. Adult work is kept and flagged rather
+  // than dropped; the widget and the email label it, and can filter on it.
+  nsfw: (process.env.ART_DIGEST_NSFW || 'include').trim().toLowerCase(),
+  // i.pximg.net refuses hotlinks, so thumbnails go through a mirror that adds
+  // the Referer Pixiv wants. Set to "" to drop Pixiv thumbnails entirely.
+  pixivProxy: process.env.ART_DIGEST_PIXIV_PROXY ?? 'https://i.pixiv.re',
+  // Pixiv only serves its R-18 ranking to a logged-in session; paste your own
+  // PHPSESSID cookie here (as a secret) to include it.
+  pixivSession: process.env.PIXIV_SESSION || '',
+  siteUrl: process.env.ART_DIGEST_SITE || 'https://JasonLayel.github.io/art-digest/',
+};
+
+const BROWSER_UA =
+  'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36';
+const BOT_UA = 'art-digest/1.0 (+https://github.com/JasonLayel/art-digest)';
+
+/* ------------------------------------------------------------------ utils */
+
+function int(value, fallback) {
+  const n = Number.parseInt(value ?? '', 10);
+  return Number.isFinite(n) && n > 0 ? n : fallback;
 }
 
-/**
- * Adult work is flagged at the source rather than dropped there, so the policy
- * lives in one place: "include" (default) keeps everything, "exclude" drops the
- * flagged items, "only" keeps just those.
- */
-export function applyNsfwPolicy(items, mode = 'include') {
-  if (mode === 'exclude') return items.filter((item) => !item.nsfw);
-  if (mode === 'only') return items.filter((item) => item.nsfw);
-  return items;
-}
-
-/**
- * A trimmed view of a raw row, recorded only when a source returns rows but
- * none survive normalizing — which means the site changed its response shape
- * and the digest needs a fix. Without it that failure is invisible.
- */
-export function sampleShape(row, depth = 1) {
-  if (row == null || typeof row !== 'object') return row;
-  const out = {};
-  for (const [key, value] of Object.entries(row).slice(0, 40)) {
-    if (value && typeof value === 'object' && !Array.isArray(value)) {
-      out[key] = depth > 0 ? sampleShape(value, depth - 1) : '{…}';
-    } else if (Array.isArray(value)) {
-      out[key] = `[${value.length}]`;
-    } else if (typeof value === 'string') {
-      out[key] = value.length > 80 ? `${value.slice(0, 80)}…` : value;
-    } else {
-      out[key] = value;
-    }
-  }
-  return out;
-}
-
-const clean = (s = '') => decodeEntities(String(s)).replace(/\s+/g, ' ').trim();
-const compact = (n) =>
-  n >= 1_000_000 ? `${(n / 1e6).toFixed(1)}M` : n >= 1000 ? `${(n / 1000).toFixed(1)}k` : String(n);
-const https = (url) => (url ? String(url).replace(/^http:\/\//i, 'https://') : '');
-const iso = (seconds) =>
-  Number.isFinite(seconds) ? new Date(seconds * 1000).toISOString() : null;
-const decodeEntities = (s = '') =>
-  s
-    .replace(/&amp;/g, '&')
-    .replace(/&lt;/g, '<')
-    .replace(/&gt;/g, '>')
-    .replace(/&quot;/g, '"')
-    .replace(/&#0?39;|&apos;/g, "'")
-    .replace(/&#x27;/gi, "'")
-    .replace(/&nbsp;/g, ' ');
-
-/** First non-empty value among several candidate paths. */
-const pick = (...values) => values.find((v) => typeof v === 'string' && v.trim()) || '';
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 /** GET with a timeout and one retry on transient failures. */
@@ -132,25 +106,83 @@ async function getFirst(urls, options) {
   throw new Error(errors.join(' | '));
 }
 
-/*
- * Reddit is gone, and this is where it was.
- *
- * It answered nothing for ten consecutive days. A probe settled why: a single
- * slow request for one subreddit returns 403, from a browser user-agent and a
- * declared bot one alike. 403 is "not you"; 429 would have been "too fast".
- * So the pacing, the grouping, and the daily rotation added to share the
- * losses out fairly were all answering a question Reddit was not asking — it
- * blocks GitHub's runners outright.
- *
- * Credentials would still work, but Reddit's own app form refuses to create
- * one from here. Removed with it: the subreddit list, the multireddit
- * harvester with its budget, retries and halving, both normalizers, and the
- * OAuth token exchange.
- *
- * Worth knowing if this is revisited: a BROWSER reaches Reddit perfectly
- * well — only the runner is blocked — and the gallery already carries a
- * client-side Reddit pull for when the feed goes stale.
+const decodeEntities = (s = '') =>
+  s
+    .replace(/&amp;/g, '&')
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&quot;/g, '"')
+    .replace(/&#0?39;|&apos;/g, "'")
+    .replace(/&#x27;/gi, "'")
+    .replace(/&nbsp;/g, ' ');
+
+const clean = (s = '') => decodeEntities(String(s)).replace(/\s+/g, ' ').trim();
+
+const https = (url) => (url ? String(url).replace(/^http:\/\//i, 'https://') : '');
+
+const iso = (seconds) =>
+  Number.isFinite(seconds) ? new Date(seconds * 1000).toISOString() : null;
+
+const compact = (n) =>
+  n >= 1_000_000 ? `${(n / 1e6).toFixed(1)}M` : n >= 1000 ? `${(n / 1000).toFixed(1)}k` : String(n);
+
+/**
+ * A trimmed view of a raw row, recorded only when a source returns rows but
+ * none survive normalizing — which means the site changed its response shape
+ * and the digest needs a fix. Without it that failure is invisible.
  */
+export function sampleShape(row, depth = 1) {
+  if (row == null || typeof row !== 'object') return row;
+  const out = {};
+  for (const [key, value] of Object.entries(row).slice(0, 40)) {
+    if (value && typeof value === 'object' && !Array.isArray(value)) {
+      out[key] = depth > 0 ? sampleShape(value, depth - 1) : '{…}';
+    } else if (Array.isArray(value)) {
+      out[key] = `[${value.length}]`;
+    } else if (typeof value === 'string') {
+      out[key] = value.length > 80 ? `${value.slice(0, 80)}…` : value;
+    } else {
+      out[key] = value;
+    }
+  }
+  return out;
+}
+
+/** First non-empty value among several candidate paths. */
+const pick = (...values) => values.find((v) => typeof v === 'string' && v.trim()) || '';
+
+/**
+ * Adult work is flagged at the source rather than dropped there, so the policy
+ * lives in one place: "include" (default) keeps everything, "exclude" drops the
+ * flagged items, "only" keeps just those.
+ */
+export function applyNsfwPolicy(items, mode = 'include') {
+  if (mode === 'exclude') return items.filter((item) => !item.nsfw);
+  if (mode === 'only') return items.filter((item) => item.nsfw);
+  return items;
+}
+
+/* ---------------------------------------------------------------- sources */
+
+
+
+
+
+
+
+/**
+ * ArtStation asset URLs carry the render size as the second-to-last path
+ * segment (.../20260910144737/smaller_square/piece.jpg), so a bigger version
+ * of a cover is one substitution away.
+ */
+const AS_SIZES = ['micro_square', 'smaller_square', 'small_square', 'small', 'medium', 'large'];
+export function artstationSize(url, size) {
+  if (!url) return '';
+  return url.replace(
+    new RegExp(`/(${AS_SIZES.join('|')})/([^/]+)$`),
+    (match, _found, file) => `/${size}/${file}`
+  );
+}
 
 /**
  * ArtStation: the community "trending" explore feed.
@@ -599,7 +631,7 @@ export const SOURCES = [
 /* ---------------------------------------------------------------- ranking */
 
 /**
- * Scores are not comparable across sources (Reddit upvotes vs ArtStation
+ * Scores are not comparable across sources (Pixiv bookmarks vs ArtStation
  * likes vs Pixiv bookmarks), so each source is normalized against its own top
  * post, nudged by how fresh the piece is, and then the sources are interleaved
  * so one busy site can't take over the whole digest.
@@ -653,8 +685,8 @@ export function rankItems(
   }
 
   // Round-robin across sources, best first — and within a source, take a
-  // different subreddit or hashtag each round before repeating one, so a
-  // single busy corner (r/Art, say) can't fill Reddit's whole share.
+  // different context each round before repeating one, so a single busy
+  // corner can't fill one source's whole share.
   const out = [];
   const lead = (source) => {
     const top = ranked.get(source)[0];
@@ -910,7 +942,6 @@ const esc = (s = '') =>
 
 const SOURCE_COLORS = {
   artstation: '#13aff0',
-  reddit: '#ff4500',
   pixiv: '#0096fa',
   deviantart: '#00b377',
   bluesky: '#7c5cf0',
@@ -953,7 +984,7 @@ export function renderFeed(digest, { siteUrl = CONFIG.siteUrl, feedUrl = `${CONF
     <title>Daily Digital Art Digest</title>
     <link>${esc(siteUrl)}</link>
     <atom:link href="${esc(feedUrl)}" rel="self" type="application/rss+xml"/>
-    <description>The most popular new digital art from ArtStation, Reddit, Pixiv and Danbooru, plus ArtStation searched for your own subjects, collected daily and ranked together.</description>
+    <description>The most popular new digital art from ArtStation, Pixiv and Danbooru, plus ArtStation searched for your own subjects, collected daily and ranked together.</description>
     <language>en</language>
     <lastBuildDate>${rfc822(digest.generatedAt)}</lastBuildDate>
     <ttl>720</ttl>

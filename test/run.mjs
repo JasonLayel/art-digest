@@ -1032,6 +1032,34 @@ test('sampleShape: trims a raw row to something loggable', () => {
 
 // Run in declaration order so the output reads top to bottom.
 
+/* ------------------------------------------------------- the module itself */
+
+test('collect.mjs: everything main() reaches is actually defined', async () => {
+  // Twice now a deletion has taken a top-level binding with it and shipped:
+  // rfc822 went with the mail path, CONFIG went with Reddit. Both passed every
+  // test here, because every test imports a function and calls it directly
+  // while nothing touched the module's own wiring. This does.
+  const mod = await import('../collect.mjs');
+
+  for (const name of [
+    'rankItems', 'affinityFor', 'loadTaste', 'applyNsfwPolicy', 'sampleShape',
+    'renderFeed', 'buildDigest', 'buildArchiveIndex', 'collectSeenIds',
+    'collectArtStationSubjects', 'normalizeArtStation', 'normalizePixiv', 'normalizeDanbooru',
+  ]) {
+    assert.equal(typeof mod[name], 'function', `${name} is missing from collect.mjs`);
+  }
+
+  assert.ok(Array.isArray(mod.SOURCES) && mod.SOURCES.length, 'SOURCES is empty');
+  for (const source of mod.SOURCES) {
+    assert.ok(source.id && source.label && typeof source.collect === 'function', `${source.id} is malformed`);
+  }
+
+  // renderFeed defaults its options off CONFIG, so calling it with none is
+  // what proves CONFIG exists — the exact break that got through last time.
+  const xml = mod.renderFeed({ generatedAt: new Date().toISOString(), items: [], sources: [], sourceLabels: {} });
+  assert.match(xml, /^<\?xml/, 'renderFeed could not build a document with its own defaults');
+});
+
 /* -------------------------------------------------------------------- feed */
 
 test('feed: one item per artwork, with the image and the 18+ marker', () => {
