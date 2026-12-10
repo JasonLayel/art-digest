@@ -1,6 +1,18 @@
 {
-  "updatedAt": "2026-12-08T23:59:59.160Z",
+  "updatedAt": "2026-12-10T04:02:06.447Z",
   "days": [
+    {
+      "date": "2026-12-10",
+      "generatedAt": "2026-12-10T04:02:06.416Z",
+      "items": 36,
+      "nsfw": 12,
+      "sources": [
+        "artstation",
+        "artsubjects",
+        "danbooru",
+        "pixiv"
+      ]
+    },
     {
       "date": "2026-12-08",
       "generatedAt": "2026-12-08T23:59:59.135Z",
