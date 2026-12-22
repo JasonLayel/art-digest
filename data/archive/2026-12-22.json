@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-12-22T18:27:49.935Z",
+  "generatedAt": "2026-12-22T19:52:40.040Z",
   "windowHours": 48,
-  "totalCollected": 350,
+  "totalCollected": 341,
   "nsfwPolicy": "include",
   "nsfwCount": 9,
   "taste": {
     "terms": 401,
     "muted": 0,
-    "matchedPicks": 25
+    "matchedPicks": 24
   },
   "sourceLabels": {
     "artstation": "ArtStation",
@@ -55,8 +55,8 @@
       "home": "https://www.artstation.com",
       "status": "ok",
       "fetched": 500,
-      "kept": 200,
-      "note": "10 subjects · 298 already shown, skipped",
+      "kept": 191,
+      "note": "10 subjects · 307 already shown, skipped",
       "nsfw": 0,
       "error": null
     }
@@ -92,18 +92,18 @@
       ]
     },
     {
-      "id": "artsubject:dKE6KW",
+      "id": "artsubject:B5wnr",
       "source": "artsubjects",
-      "title": "Ancient Skull Temple Ruins - Gnomon Course",
-      "artist": "Andy Walsh",
-      "artistUrl": "https://www.artstation.com/andywalsh",
-      "url": "https://www.artstation.com/artwork/dKE6KW",
-      "image": "https://cdna.artstation.com/p/assets/covers/images/077/230/946/large/andy-walsh-andy-walsh-thumb.jpg?1718901381",
-      "thumb": "https://cdna.artstation.com/p/assets/covers/images/077/230/946/medium/andy-walsh-andy-walsh-thumb.jpg?1718901381",
+      "title": "where the ancient pagan temple had once stood",
+      "artist": "Jakub Rozalski",
+      "artistUrl": "https://www.artstation.com/jakubrozalski",
+      "url": "https://www.artstation.com/artwork/B5wnr",
+      "image": "https://cdnb.artstation.com/p/assets/images/images/006/409/393/20170625080631/smaller_square/jakub-rozalski-unholy-land-werewolf01.jpg?1498395992",
+      "thumb": "https://cdnb.artstation.com/p/assets/images/images/006/409/393/20170625080631/smaller_square/jakub-rozalski-unholy-land-werewolf01.jpg?1498395992",
       "thumbFallbacks": [
-        "https://cdna.artstation.com/p/assets/covers/images/077/230/946/large/andy-walsh-andy-walsh-thumb.jpg?1718901381",
-        "https://cdna.artstation.com/p/assets/covers/images/077/230/946/small/andy-walsh-andy-walsh-thumb.jpg?1718901381",
-        "https://cdna.artstation.com/p/assets/covers/images/077/230/946/smaller_square/andy-walsh-andy-walsh-thumb.jpg?1718901381"
+        "https://cdnb.artstation.com/p/assets/images/images/006/409/393/20170625080631/large/jakub-rozalski-unholy-land-werewolf01.jpg?1498395992",
+        "https://cdnb.artstation.com/p/assets/images/images/006/409/393/20170625080631/small/jakub-rozalski-unholy-land-werewolf01.jpg?1498395992",
+        "https://cdnb.artstation.com/p/assets/images/images/006/409/393/20170625080631/smaller_square/jakub-rozalski-unholy-land-werewolf01.jpg?1498395992"
       ],
       "value": 469,
       "scoreLabel": "#31 most liked for \"ancient temple\"",
@@ -114,10 +114,8 @@
       "dateKnown": false,
       "affinity": 1,
       "matched": [
-        "Andy Walsh",
         "ancient temple",
         "temple",
-        "ruins",
         "ancient"
       ]
     },
@@ -160,12 +158,12 @@
         "long hair",
         "looking at viewer"
       ],
-      "value": 429,
-      "scoreLabel": "score 429 · 403 favourites",
+      "value": 434,
+      "scoreLabel": "score 434 · 408 favourites",
       "postedAt": "2026-12-21T12:24:12.867Z",
       "nsfw": true,
       "context": "zenless zone zero",
-      "heat": 92,
+      "heat": 91,
       "dateKnown": true,
       "affinity": 0.5,
       "matched": [
@@ -225,21 +223,21 @@
       "matched": []
     },
     {
-      "id": "artsubject:4XBwPq",
+      "id": "artsubject:Nxo6qd",
       "source": "artsubjects",
-      "title": "Rock Bottom [UE5]",
-      "artist": "Noah Baumann",
-      "artistUrl": "https://www.artstation.com/noahbmnn",
-      "url": "https://www.artstation.com/artwork/4XBwPq",
-      "image": "https://cdna.artstation.com/p/assets/covers/images/050/869/872/large/noah-baumann-noah-baumann-thubartw.jpg?1655893438",
-      "thumb": "https://cdna.artstation.com/p/assets/covers/images/050/869/872/medium/noah-baumann-noah-baumann-thubartw.jpg?1655893438",
+      "title": "Ghost in the shell - Unreal Engine",
+      "artist": "Jessica Helgesson",
+      "artistUrl": "https://www.artstation.com/katinkakick",
+      "url": "https://www.artstation.com/artwork/Nxo6qd",
+      "image": "https://cdna.artstation.com/p/assets/covers/images/032/517/586/large/jessica-helgesson-jessica-helgesson-thumbnail.jpg?1606689493",
+      "thumb": "https://cdna.artstation.com/p/assets/covers/images/032/517/586/medium/jessica-helgesson-jessica-helgesson-thumbnail.jpg?1606689493",
       "thumbFallbacks": [
-        "https://cdna.artstation.com/p/assets/covers/images/050/869/872/large/noah-baumann-noah-baumann-thubartw.jpg?1655893438",
-        "https://cdna.artstation.com/p/assets/covers/images/050/869/872/small/noah-baumann-noah-baumann-thubartw.jpg?1655893438",
-        "https://cdna.artstation.com/p/assets/covers/images/050/869/872/smaller_square/noah-baumann-noah-baumann-thubartw.jpg?1655893438"
+        "https://cdna.artstation.com/p/assets/covers/images/032/517/586/large/jessica-helgesson-jessica-helgesson-thumbnail.jpg?1606689493",
+        "https://cdna.artstation.com/p/assets/covers/images/032/517/586/small/jessica-helgesson-jessica-helgesson-thumbnail.jpg?1606689493",
+        "https://cdna.artstation.com/p/assets/covers/images/032/517/586/smaller_square/jessica-helgesson-jessica-helgesson-thumbnail.jpg?1606689493"
       ],
-      "value": 468,
-      "scoreLabel": "#32 most liked for \"unreal engine environment\"",
+      "value": 467,
+      "scoreLabel": "#33 most liked for \"unreal engine environment\"",
       "nsfw": false,
       "postedAt": null,
       "context": "unreal engine environment",
@@ -250,7 +248,8 @@
         "unreal engine environment",
         "environment",
         "unreal",
-        "engine"
+        "engine",
+        "ghost"
       ]
     },
     {
@@ -290,12 +289,12 @@
         "pelvic curtain",
         "pointy ears"
       ],
-      "value": 425,
-      "scoreLabel": "score 425 · 396 favourites",
+      "value": 426,
+      "scoreLabel": "score 426 · 397 favourites",
       "postedAt": "2026-12-21T09:40:41.507Z",
       "nsfw": true,
       "context": "original",
-      "heat": 90,
+      "heat": 89,
       "dateKnown": true,
       "affinity": 0.5,
       "matched": [
@@ -358,21 +357,21 @@
       "matched": []
     },
     {
-      "id": "artsubject:r8R0e",
+      "id": "artsubject:Oyzo1b",
       "source": "artsubjects",
-      "title": "Ruined Renaissance Castle",
-      "artist": "Andrii Yermolenko",
-      "artistUrl": "https://www.artstation.com/dronnnnn95",
-      "url": "https://www.artstation.com/artwork/r8R0e",
-      "image": "https://cdna.artstation.com/p/assets/images/images/010/879/272/20180519014921/smaller_square/andrii-yermolenko-01.jpg?1526712563",
-      "thumb": "https://cdna.artstation.com/p/assets/images/images/010/879/272/20180519014921/smaller_square/andrii-yermolenko-01.jpg?1526712563",
+      "title": "Castle Ruins",
+      "artist": "David Frasheski",
+      "artistUrl": "https://www.artstation.com/davidfrasheski",
+      "url": "https://www.artstation.com/artwork/Oyzo1b",
+      "image": "https://cdnb.artstation.com/p/assets/images/images/019/675/439/20190730213858/smaller_square/david-frasheski-castle-ruins-large.jpg?1564540740",
+      "thumb": "https://cdnb.artstation.com/p/assets/images/images/019/675/439/20190730213858/smaller_square/david-frasheski-castle-ruins-large.jpg?1564540740",
       "thumbFallbacks": [
-        "https://cdna.artstation.com/p/assets/images/images/010/879/272/20180519014921/large/andrii-yermolenko-01.jpg?1526712563",
-        "https://cdna.artstation.com/p/assets/images/images/010/879/272/20180519014921/small/andrii-yermolenko-01.jpg?1526712563",
-        "https://cdna.artstation.com/p/assets/images/images/010/879/272/20180519014921/smaller_square/andrii-yermolenko-01.jpg?1526712563"
+        "https://cdnb.artstation.com/p/assets/images/images/019/675/439/20190730213858/large/david-frasheski-castle-ruins-large.jpg?1564540740",
+        "https://cdnb.artstation.com/p/assets/images/images/019/675/439/20190730213858/small/david-frasheski-castle-ruins-large.jpg?1564540740",
+        "https://cdnb.artstation.com/p/assets/images/images/019/675/439/20190730213858/smaller_square/david-frasheski-castle-ruins-large.jpg?1564540740"
       ],
-      "value": 468,
-      "scoreLabel": "#32 most liked for \"castle ruins\"",
+      "value": 467,
+      "scoreLabel": "#33 most liked for \"castle ruins\"",
       "nsfw": false,
       "postedAt": null,
       "context": "castle ruins",
@@ -427,8 +426,8 @@
         "completely nude",
         "dark-skinned female"
       ],
-      "value": 280,
-      "scoreLabel": "score 280 · 261 favourites",
+      "value": 284,
+      "scoreLabel": "score 284 · 265 favourites",
       "postedAt": "2026-12-21T15:51:59.305Z",
       "nsfw": true,
       "context": "arknights",
@@ -479,47 +478,49 @@
       ]
     },
     {
-      "id": "artstation:P4GOe8",
+      "id": "artstation:1LEwaK",
       "source": "artstation",
-      "title": "Nighthawk Custom Warhawk Recon 10MM",
-      "artist": "Sergey Ivanov",
-      "artistUrl": "https://www.artstation.com/hardbass4life",
-      "url": "https://www.artstation.com/artwork/P4GOe8",
-      "image": "https://cdna.artstation.com/p/assets/covers/images/105/064/468/large/sergey-ivanov-sergey-ivanov-preview.jpg?1797959691",
-      "thumb": "https://cdna.artstation.com/p/assets/covers/images/105/064/468/medium/sergey-ivanov-sergey-ivanov-preview.jpg?1797959691",
+      "title": "60's girl",
+      "artist": "Leandro Leijnen",
+      "artistUrl": "https://www.artstation.com/phoerens",
+      "url": "https://www.artstation.com/artwork/1LEwaK",
+      "image": "https://cdnb.artstation.com/p/assets/images/images/105/059/849/20261222080047/small_square/leandro-leijnen-girla.jpg?1797948047",
+      "thumb": "https://cdnb.artstation.com/p/assets/images/images/105/059/849/20261222080047/small_square/leandro-leijnen-girla.jpg?1797948047",
       "thumbFallbacks": [
-        "https://cdna.artstation.com/p/assets/covers/images/105/064/468/large/sergey-ivanov-sergey-ivanov-preview.jpg?1797959691",
-        "https://cdna.artstation.com/p/assets/covers/images/105/064/468/small/sergey-ivanov-sergey-ivanov-preview.jpg?1797959691",
-        "https://cdna.artstation.com/p/assets/covers/images/105/064/468/small_square/sergey-ivanov-sergey-ivanov-preview.jpg?1797959691",
-        "https://cdna.artstation.com/p/assets/covers/images/105/064/468/smaller_square/sergey-ivanov-sergey-ivanov-preview.jpg?1797959691"
+        "https://cdnb.artstation.com/p/assets/images/images/105/059/849/20261222080047/large/leandro-leijnen-girla.jpg?1797948047",
+        "https://cdnb.artstation.com/p/assets/images/images/105/059/849/20261222080047/small/leandro-leijnen-girla.jpg?1797948047",
+        "https://cdnb.artstation.com/p/assets/images/images/105/059/849/20261222080047/small_square/leandro-leijnen-girla.jpg?1797948047",
+        "https://cdnb.artstation.com/p/assets/images/images/105/059/849/20261222080047/smaller_square/leandro-leijnen-girla.jpg?1797948047"
       ],
-      "value": 48,
-      "scoreLabel": "#3 trending",
+      "value": 43,
+      "scoreLabel": "#8 trending",
       "nsfw": false,
       "postedAt": null,
       "freshBy": "feed",
       "context": "Trending",
-      "heat": 90,
+      "heat": 82,
       "dateKnown": false,
-      "affinity": 0,
-      "matched": []
+      "affinity": 0.218,
+      "matched": [
+        "girl"
+      ]
     },
     {
-      "id": "artsubject:bg0LZr",
+      "id": "artsubject:Zlm12R",
       "source": "artsubjects",
-      "title": "SERIOUS LINK",
-      "artist": "Ankit Garg",
-      "artistUrl": "https://www.artstation.com/ankitgarg",
-      "url": "https://www.artstation.com/artwork/bg0LZr",
-      "image": "https://cdnb.artstation.com/p/assets/covers/images/081/461/569/large/ankit-garg-ankit-garg-link-insta-01aa.jpg?1730319600",
-      "thumb": "https://cdnb.artstation.com/p/assets/covers/images/081/461/569/medium/ankit-garg-ankit-garg-link-insta-01aa.jpg?1730319600",
+      "title": "Forest Cottage",
+      "artist": "cyanee",
+      "artistUrl": "https://www.artstation.com/cyanee",
+      "url": "https://www.artstation.com/artwork/Zlm12R",
+      "image": "https://cdnb.artstation.com/p/assets/covers/images/091/776/285/large/cyanee-cyanee-house-250821-tum.jpg?1757763143",
+      "thumb": "https://cdnb.artstation.com/p/assets/covers/images/091/776/285/medium/cyanee-cyanee-house-250821-tum.jpg?1757763143",
       "thumbFallbacks": [
-        "https://cdnb.artstation.com/p/assets/covers/images/081/461/569/large/ankit-garg-ankit-garg-link-insta-01aa.jpg?1730319600",
-        "https://cdnb.artstation.com/p/assets/covers/images/081/461/569/small/ankit-garg-ankit-garg-link-insta-01aa.jpg?1730319600",
-        "https://cdnb.artstation.com/p/assets/covers/images/081/461/569/smaller_square/ankit-garg-ankit-garg-link-insta-01aa.jpg?1730319600"
+        "https://cdnb.artstation.com/p/assets/covers/images/091/776/285/large/cyanee-cyanee-house-250821-tum.jpg?1757763143",
+        "https://cdnb.artstation.com/p/assets/covers/images/091/776/285/small/cyanee-cyanee-house-250821-tum.jpg?1757763143",
+        "https://cdnb.artstation.com/p/assets/covers/images/091/776/285/smaller_square/cyanee-cyanee-house-250821-tum.jpg?1757763143"
       ],
-      "value": 477,
-      "scoreLabel": "#23 most liked for \"forest environment\"",
+      "value": 476,
+      "scoreLabel": "#24 most liked for \"forest environment\"",
       "nsfw": false,
       "postedAt": null,
       "context": "forest environment",
@@ -571,12 +572,12 @@
         "holding",
         "holding phone"
       ],
-      "value": 187,
-      "scoreLabel": "score 187 · 181 favourites",
+      "value": 201,
+      "scoreLabel": "score 201 · 193 favourites",
       "postedAt": "2026-12-22T04:33:47.972Z",
       "nsfw": true,
       "context": "blue archive",
-      "heat": 51,
+      "heat": 53,
       "dateKnown": true,
       "affinity": 1,
       "matched": [
@@ -616,65 +617,63 @@
       "nsfw": false,
       "postedAt": "2026-12-20T22:30:07.000Z",
       "context": "Daily ranking #5",
-      "heat": 47,
+      "heat": 46,
       "dateKnown": true,
       "affinity": 0,
       "matched": []
     },
     {
-      "id": "artstation:1LEwaK",
+      "id": "artstation:o0W924",
       "source": "artstation",
-      "title": "60's girl",
-      "artist": "Leandro Leijnen",
-      "artistUrl": "https://www.artstation.com/phoerens",
-      "url": "https://www.artstation.com/artwork/1LEwaK",
-      "image": "https://cdnb.artstation.com/p/assets/images/images/105/059/849/20261222080047/small_square/leandro-leijnen-girla.jpg?1797948047",
-      "thumb": "https://cdnb.artstation.com/p/assets/images/images/105/059/849/20261222080047/small_square/leandro-leijnen-girla.jpg?1797948047",
+      "title": "LEVIATHAN Props - Part 1",
+      "artist": "Max Marharit",
+      "artistUrl": "https://www.artstation.com/mmi",
+      "url": "https://www.artstation.com/artwork/o0W924",
+      "image": "https://cdna.artstation.com/p/assets/covers/images/105/055/332/20261222041801/small_square/max-marharit-max-marharit-forklift-3.jpg?1797934730",
+      "thumb": "https://cdna.artstation.com/p/assets/covers/images/105/055/332/20261222041801/small_square/max-marharit-max-marharit-forklift-3.jpg?1797934730",
       "thumbFallbacks": [
-        "https://cdnb.artstation.com/p/assets/images/images/105/059/849/20261222080047/large/leandro-leijnen-girla.jpg?1797948047",
-        "https://cdnb.artstation.com/p/assets/images/images/105/059/849/20261222080047/small/leandro-leijnen-girla.jpg?1797948047",
-        "https://cdnb.artstation.com/p/assets/images/images/105/059/849/20261222080047/small_square/leandro-leijnen-girla.jpg?1797948047",
-        "https://cdnb.artstation.com/p/assets/images/images/105/059/849/20261222080047/smaller_square/leandro-leijnen-girla.jpg?1797948047"
+        "https://cdna.artstation.com/p/assets/covers/images/105/055/332/20261222041801/large/max-marharit-max-marharit-forklift-3.jpg?1797934730",
+        "https://cdna.artstation.com/p/assets/covers/images/105/055/332/20261222041801/small/max-marharit-max-marharit-forklift-3.jpg?1797934730",
+        "https://cdna.artstation.com/p/assets/covers/images/105/055/332/20261222041801/small_square/max-marharit-max-marharit-forklift-3.jpg?1797934730",
+        "https://cdna.artstation.com/p/assets/covers/images/105/055/332/20261222041801/smaller_square/max-marharit-max-marharit-forklift-3.jpg?1797934730"
       ],
-      "value": 42,
-      "scoreLabel": "#9 trending",
+      "value": 48,
+      "scoreLabel": "#3 trending",
       "nsfw": false,
       "postedAt": null,
       "freshBy": "feed",
       "context": "Trending",
-      "heat": 81,
+      "heat": 90,
       "dateKnown": false,
-      "affinity": 0.218,
-      "matched": [
-        "girl"
-      ]
+      "affinity": 0,
+      "matched": []
     },
     {
-      "id": "artsubject:6b2lDW",
+      "id": "artsubject:WKq6yy",
       "source": "artsubjects",
-      "title": "Fantasy Worlds VI",
-      "artist": "Hue Teo",
-      "artistUrl": "https://www.artstation.com/htartist",
-      "url": "https://www.artstation.com/artwork/6b2lDW",
-      "image": "https://cdna.artstation.com/p/assets/covers/images/051/167/472/large/hue-teo-hue-teo-thbn.jpg?1656607038",
-      "thumb": "https://cdna.artstation.com/p/assets/covers/images/051/167/472/medium/hue-teo-hue-teo-thbn.jpg?1656607038",
+      "title": "pastel sunset",
+      "artist": "Sin jong hun",
+      "artistUrl": "https://www.artstation.com/huniartist",
+      "url": "https://www.artstation.com/artwork/WKq6yy",
+      "image": "https://cdna.artstation.com/p/assets/images/images/038/293/104/large/sin-jong-hun-50-nature-picnic.jpg?1622686301",
+      "thumb": "https://cdna.artstation.com/p/assets/images/images/038/293/104/medium/sin-jong-hun-50-nature-picnic.jpg?1622686301",
       "thumbFallbacks": [
-        "https://cdna.artstation.com/p/assets/covers/images/051/167/472/large/hue-teo-hue-teo-thbn.jpg?1656607038",
-        "https://cdna.artstation.com/p/assets/covers/images/051/167/472/small/hue-teo-hue-teo-thbn.jpg?1656607038",
-        "https://cdna.artstation.com/p/assets/covers/images/051/167/472/smaller_square/hue-teo-hue-teo-thbn.jpg?1656607038"
+        "https://cdna.artstation.com/p/assets/images/images/038/293/104/large/sin-jong-hun-50-nature-picnic.jpg?1622686301",
+        "https://cdna.artstation.com/p/assets/images/images/038/293/104/small/sin-jong-hun-50-nature-picnic.jpg?1622686301",
+        "https://cdna.artstation.com/p/assets/images/images/038/293/104/smaller_square/sin-jong-hun-50-nature-picnic.jpg?1622686301"
       ],
-      "value": 463,
-      "scoreLabel": "#37 most liked for \"environment concept art\"",
+      "value": 458,
+      "scoreLabel": "#42 most liked for \"environment concept art\"",
       "nsfw": false,
       "postedAt": null,
       "context": "environment concept art",
-      "heat": 76,
+      "heat": 75,
       "dateKnown": false,
-      "affinity": 0.898,
+      "affinity": 0.92,
       "matched": [
         "environment concept art",
         "environment",
-        "fantasy"
+        "sunset"
       ]
     },
     {
@@ -717,8 +716,8 @@
         "ffm threesome",
         "from behind"
       ],
-      "value": 154,
-      "scoreLabel": "score 154 · 152 favourites",
+      "value": 159,
+      "scoreLabel": "score 159 · 157 favourites",
       "postedAt": "2026-12-22T00:04:03.610Z",
       "nsfw": true,
       "context": "genshin impact",
@@ -761,19 +760,19 @@
       "matched": []
     },
     {
-      "id": "artstation:o0W924",
+      "id": "artstation:G16mka",
       "source": "artstation",
-      "title": "LEVIATHAN Props - Part 1",
-      "artist": "Max Marharit",
-      "artistUrl": "https://www.artstation.com/mmi",
-      "url": "https://www.artstation.com/artwork/o0W924",
-      "image": "https://cdna.artstation.com/p/assets/covers/images/105/055/332/20261222041801/small_square/max-marharit-max-marharit-forklift-3.jpg?1797934730",
-      "thumb": "https://cdna.artstation.com/p/assets/covers/images/105/055/332/20261222041801/small_square/max-marharit-max-marharit-forklift-3.jpg?1797934730",
+      "title": "Sketches",
+      "artist": "Alan Albiach",
+      "artistUrl": "https://www.artstation.com/alanalbiach",
+      "url": "https://www.artstation.com/artwork/G16mka",
+      "image": "https://cdnb.artstation.com/p/assets/covers/images/105/056/665/large/alan-albiach-alan-albiach-thumbnail-copie-cccc.jpg?1797939506",
+      "thumb": "https://cdnb.artstation.com/p/assets/covers/images/105/056/665/medium/alan-albiach-alan-albiach-thumbnail-copie-cccc.jpg?1797939506",
       "thumbFallbacks": [
-        "https://cdna.artstation.com/p/assets/covers/images/105/055/332/20261222041801/large/max-marharit-max-marharit-forklift-3.jpg?1797934730",
-        "https://cdna.artstation.com/p/assets/covers/images/105/055/332/20261222041801/small/max-marharit-max-marharit-forklift-3.jpg?1797934730",
-        "https://cdna.artstation.com/p/assets/covers/images/105/055/332/20261222041801/small_square/max-marharit-max-marharit-forklift-3.jpg?1797934730",
-        "https://cdna.artstation.com/p/assets/covers/images/105/055/332/20261222041801/smaller_square/max-marharit-max-marharit-forklift-3.jpg?1797934730"
+        "https://cdnb.artstation.com/p/assets/covers/images/105/056/665/large/alan-albiach-alan-albiach-thumbnail-copie-cccc.jpg?1797939506",
+        "https://cdnb.artstation.com/p/assets/covers/images/105/056/665/small/alan-albiach-alan-albiach-thumbnail-copie-cccc.jpg?1797939506",
+        "https://cdnb.artstation.com/p/assets/covers/images/105/056/665/small_square/alan-albiach-alan-albiach-thumbnail-copie-cccc.jpg?1797939506",
+        "https://cdnb.artstation.com/p/assets/covers/images/105/056/665/smaller_square/alan-albiach-alan-albiach-thumbnail-copie-cccc.jpg?1797939506"
       ],
       "value": 47,
       "scoreLabel": "#4 trending",
@@ -787,30 +786,31 @@
       "matched": []
     },
     {
-      "id": "artsubject:685xmN",
+      "id": "artsubject:nY81w9",
       "source": "artsubjects",
-      "title": "Port City",
-      "artist": "Jaume Rovira Llorca",
-      "artistUrl": "https://www.artstation.com/jumkun",
-      "url": "https://www.artstation.com/artwork/685xmN",
-      "image": "https://cdnb.artstation.com/p/assets/covers/images/034/418/357/large/jaume-rovira-llorca-jaume-rovira-llorca-thumbday.jpg?1612252504",
-      "thumb": "https://cdnb.artstation.com/p/assets/covers/images/034/418/357/medium/jaume-rovira-llorca-jaume-rovira-llorca-thumbday.jpg?1612252504",
+      "title": "Morning in Kabuki",
+      "artist": "Ward Lindhout",
+      "artistUrl": "https://www.artstation.com/artbyward",
+      "url": "https://www.artstation.com/artwork/nY81w9",
+      "image": "https://cdnb.artstation.com/p/assets/covers/images/033/021/613/large/ward-lindhout-ward-lindhout-kabuki-morning-thumb.jpg?1608154965",
+      "thumb": "https://cdnb.artstation.com/p/assets/covers/images/033/021/613/medium/ward-lindhout-ward-lindhout-kabuki-morning-thumb.jpg?1608154965",
       "thumbFallbacks": [
-        "https://cdnb.artstation.com/p/assets/covers/images/034/418/357/large/jaume-rovira-llorca-jaume-rovira-llorca-thumbday.jpg?1612252504",
-        "https://cdnb.artstation.com/p/assets/covers/images/034/418/357/small/jaume-rovira-llorca-jaume-rovira-llorca-thumbday.jpg?1612252504",
-        "https://cdnb.artstation.com/p/assets/covers/images/034/418/357/smaller_square/jaume-rovira-llorca-jaume-rovira-llorca-thumbday.jpg?1612252504"
+        "https://cdnb.artstation.com/p/assets/covers/images/033/021/613/large/ward-lindhout-ward-lindhout-kabuki-morning-thumb.jpg?1608154965",
+        "https://cdnb.artstation.com/p/assets/covers/images/033/021/613/small/ward-lindhout-ward-lindhout-kabuki-morning-thumb.jpg?1608154965",
+        "https://cdnb.artstation.com/p/assets/covers/images/033/021/613/smaller_square/ward-lindhout-ward-lindhout-kabuki-morning-thumb.jpg?1608154965"
       ],
-      "value": 471,
-      "scoreLabel": "#29 most liked for \"city concept art\"",
+      "value": 450,
+      "scoreLabel": "#50 most liked for \"city concept art\"",
       "nsfw": false,
       "postedAt": null,
       "context": "city concept art",
-      "heat": 77,
+      "heat": 74,
       "dateKnown": false,
-      "affinity": 0.773,
+      "affinity": 0.855,
       "matched": [
         "city concept art",
-        "city"
+        "city",
+        "morning"
       ]
     },
     {
@@ -852,8 +852,8 @@
         "kneepits",
         "legs"
       ],
-      "value": 210,
-      "scoreLabel": "score 210 · 198 favourites",
+      "value": 212,
+      "scoreLabel": "score 212 · 200 favourites",
       "postedAt": "2026-12-21T14:10:27.001Z",
       "nsfw": true,
       "context": "hololive",
@@ -893,7 +893,7 @@
       "nsfw": false,
       "postedAt": "2026-12-21T14:39:13.000Z",
       "context": "Daily ranking #13",
-      "heat": 20,
+      "heat": 19,
       "dateKnown": true,
       "affinity": 0.437,
       "matched": [
@@ -902,19 +902,19 @@
       ]
     },
     {
-      "id": "artstation:G16mka",
+      "id": "artstation:P4GOe8",
       "source": "artstation",
-      "title": "Sketches",
-      "artist": "Alan Albiach",
-      "artistUrl": "https://www.artstation.com/alanalbiach",
-      "url": "https://www.artstation.com/artwork/G16mka",
-      "image": "https://cdnb.artstation.com/p/assets/covers/images/105/056/665/large/alan-albiach-alan-albiach-thumbnail-copie-cccc.jpg?1797939506",
-      "thumb": "https://cdnb.artstation.com/p/assets/covers/images/105/056/665/medium/alan-albiach-alan-albiach-thumbnail-copie-cccc.jpg?1797939506",
+      "title": "Nighthawk Custom Warhawk Recon 10MM",
+      "artist": "Sergey Ivanov",
+      "artistUrl": "https://www.artstation.com/hardbass4life",
+      "url": "https://www.artstation.com/artwork/P4GOe8",
+      "image": "https://cdna.artstation.com/p/assets/covers/images/105/064/468/large/sergey-ivanov-sergey-ivanov-preview.jpg?1797959691",
+      "thumb": "https://cdna.artstation.com/p/assets/covers/images/105/064/468/medium/sergey-ivanov-sergey-ivanov-preview.jpg?1797959691",
       "thumbFallbacks": [
-        "https://cdnb.artstation.com/p/assets/covers/images/105/056/665/large/alan-albiach-alan-albiach-thumbnail-copie-cccc.jpg?1797939506",
-        "https://cdnb.artstation.com/p/assets/covers/images/105/056/665/small/alan-albiach-alan-albiach-thumbnail-copie-cccc.jpg?1797939506",
-        "https://cdnb.artstation.com/p/assets/covers/images/105/056/665/small_square/alan-albiach-alan-albiach-thumbnail-copie-cccc.jpg?1797939506",
-        "https://cdnb.artstation.com/p/assets/covers/images/105/056/665/smaller_square/alan-albiach-alan-albiach-thumbnail-copie-cccc.jpg?1797939506"
+        "https://cdna.artstation.com/p/assets/covers/images/105/064/468/large/sergey-ivanov-sergey-ivanov-preview.jpg?1797959691",
+        "https://cdna.artstation.com/p/assets/covers/images/105/064/468/small/sergey-ivanov-sergey-ivanov-preview.jpg?1797959691",
+        "https://cdna.artstation.com/p/assets/covers/images/105/064/468/small_square/sergey-ivanov-sergey-ivanov-preview.jpg?1797959691",
+        "https://cdna.artstation.com/p/assets/covers/images/105/064/468/smaller_square/sergey-ivanov-sergey-ivanov-preview.jpg?1797959691"
       ],
       "value": 46,
       "scoreLabel": "#5 trending",
@@ -928,18 +928,18 @@
       "matched": []
     },
     {
-      "id": "artsubject:8eaGnq",
+      "id": "artsubject:v2D086",
       "source": "artsubjects",
-      "title": "Hobbit mansion",
-      "artist": "Johannes Burström",
-      "artistUrl": "https://www.artstation.com/kodapojken",
-      "url": "https://www.artstation.com/artwork/8eaGnq",
-      "image": "https://cdna.artstation.com/p/assets/covers/images/035/198/184/large/johannes-burstrom-johannes-burstrom-thumb.jpg?1614345056",
-      "thumb": "https://cdna.artstation.com/p/assets/covers/images/035/198/184/medium/johannes-burstrom-johannes-burstrom-thumb.jpg?1614345056",
+      "title": "Fallen Space Station",
+      "artist": "Andrew Palyanov",
+      "artistUrl": "https://www.artstation.com/andrewpalyanov",
+      "url": "https://www.artstation.com/artwork/v2D086",
+      "image": "https://cdna.artstation.com/p/assets/images/images/028/888/662/20200727031934/smaller_square/andrew-palyanov-ship-desert-6-flatten.jpg?1595837975",
+      "thumb": "https://cdna.artstation.com/p/assets/images/images/028/888/662/20200727031934/smaller_square/andrew-palyanov-ship-desert-6-flatten.jpg?1595837975",
       "thumbFallbacks": [
-        "https://cdna.artstation.com/p/assets/covers/images/035/198/184/large/johannes-burstrom-johannes-burstrom-thumb.jpg?1614345056",
-        "https://cdna.artstation.com/p/assets/covers/images/035/198/184/small/johannes-burstrom-johannes-burstrom-thumb.jpg?1614345056",
-        "https://cdna.artstation.com/p/assets/covers/images/035/198/184/smaller_square/johannes-burstrom-johannes-burstrom-thumb.jpg?1614345056"
+        "https://cdna.artstation.com/p/assets/images/images/028/888/662/20200727031934/large/andrew-palyanov-ship-desert-6-flatten.jpg?1595837975",
+        "https://cdna.artstation.com/p/assets/images/images/028/888/662/20200727031934/small/andrew-palyanov-ship-desert-6-flatten.jpg?1595837975",
+        "https://cdna.artstation.com/p/assets/images/images/028/888/662/20200727031934/smaller_square/andrew-palyanov-ship-desert-6-flatten.jpg?1595837975"
       ],
       "value": 481,
       "scoreLabel": "#19 most liked for \"space station\"",
@@ -996,8 +996,8 @@
         "mole on ass",
         "multiple girls"
       ],
-      "value": 98,
-      "scoreLabel": "score 98 · 93 favourites",
+      "value": 100,
+      "scoreLabel": "score 100 · 95 favourites",
       "postedAt": "2026-12-21T11:46:53.441Z",
       "nsfw": false,
       "context": "fate/stay night",
@@ -1046,59 +1046,56 @@
       ]
     },
     {
-      "id": "artstation:WdGl13",
+      "id": "artstation:NrbZK1",
       "source": "artstation",
-      "title": "Girl with buff sleeves",
-      "artist": "Evgeny Botvinnik",
-      "artistUrl": "https://www.artstation.com/graworks",
-      "url": "https://www.artstation.com/artwork/WdGl13",
-      "image": "https://cdna.artstation.com/p/assets/images/images/105/062/856/20261222112308/small_square/evgeny-botvinnik-20.jpg?1797960188",
-      "thumb": "https://cdna.artstation.com/p/assets/images/images/105/062/856/20261222112308/small_square/evgeny-botvinnik-20.jpg?1797960188",
+      "title": "Brute concept",
+      "artist": "CODA Sci-Fi Art",
+      "artistUrl": "https://www.artstation.com/coda_studio",
+      "url": "https://www.artstation.com/artwork/NrbZK1",
+      "image": "https://cdnb.artstation.com/p/assets/covers/images/105/059/333/large/coda-sci-fi-art-coda-sci-fi-art-preview-brute.jpg?1797946704",
+      "thumb": "https://cdnb.artstation.com/p/assets/covers/images/105/059/333/medium/coda-sci-fi-art-coda-sci-fi-art-preview-brute.jpg?1797946704",
       "thumbFallbacks": [
-        "https://cdna.artstation.com/p/assets/images/images/105/062/856/20261222112308/large/evgeny-botvinnik-20.jpg?1797960188",
-        "https://cdna.artstation.com/p/assets/images/images/105/062/856/20261222112308/small/evgeny-botvinnik-20.jpg?1797960188",
-        "https://cdna.artstation.com/p/assets/images/images/105/062/856/20261222112308/small_square/evgeny-botvinnik-20.jpg?1797960188",
-        "https://cdna.artstation.com/p/assets/images/images/105/062/856/20261222112308/smaller_square/evgeny-botvinnik-20.jpg?1797960188"
+        "https://cdnb.artstation.com/p/assets/covers/images/105/059/333/large/coda-sci-fi-art-coda-sci-fi-art-preview-brute.jpg?1797946704",
+        "https://cdnb.artstation.com/p/assets/covers/images/105/059/333/small/coda-sci-fi-art-coda-sci-fi-art-preview-brute.jpg?1797946704",
+        "https://cdnb.artstation.com/p/assets/covers/images/105/059/333/small_square/coda-sci-fi-art-coda-sci-fi-art-preview-brute.jpg?1797946704",
+        "https://cdnb.artstation.com/p/assets/covers/images/105/059/333/smaller_square/coda-sci-fi-art-coda-sci-fi-art-preview-brute.jpg?1797946704"
       ],
-      "value": 40,
-      "scoreLabel": "#11 trending",
+      "value": 44,
+      "scoreLabel": "#7 trending",
       "nsfw": false,
       "postedAt": null,
       "freshBy": "feed",
       "context": "Trending",
-      "heat": 77,
+      "heat": 84,
       "dateKnown": false,
-      "affinity": 0.218,
-      "matched": [
-        "girl"
-      ]
+      "affinity": 0,
+      "matched": []
     },
     {
-      "id": "artsubject:G8o4Q3",
+      "id": "artsubject:Qz6vWB",
       "source": "artsubjects",
-      "title": "The Dark Elf Prince",
-      "artist": "Claudio Tumiati",
-      "artistUrl": "https://www.artstation.com/claudiotumiati",
-      "url": "https://www.artstation.com/artwork/G8o4Q3",
-      "image": "https://cdna.artstation.com/p/assets/images/images/089/919/242/20250712113716/smaller_square/claudio-tumiati-mid-front-v11.jpg?1752338236",
-      "thumb": "https://cdna.artstation.com/p/assets/images/images/089/919/242/20250712113716/smaller_square/claudio-tumiati-mid-front-v11.jpg?1752338236",
+      "title": "Yuzu",
+      "artist": "ninJason Chan",
+      "artistUrl": "https://www.artstation.com/ninjason",
+      "url": "https://www.artstation.com/artwork/Qz6vWB",
+      "image": "https://cdna.artstation.com/p/assets/images/images/024/057/438/20200208120615/smaller_square/ninjason-chan-yuzu.jpg?1581185176",
+      "thumb": "https://cdna.artstation.com/p/assets/images/images/024/057/438/20200208120615/smaller_square/ninjason-chan-yuzu.jpg?1581185176",
       "thumbFallbacks": [
-        "https://cdna.artstation.com/p/assets/images/images/089/919/242/20250712113716/large/claudio-tumiati-mid-front-v11.jpg?1752338236",
-        "https://cdna.artstation.com/p/assets/images/images/089/919/242/20250712113716/small/claudio-tumiati-mid-front-v11.jpg?1752338236",
-        "https://cdna.artstation.com/p/assets/images/images/089/919/242/20250712113716/smaller_square/claudio-tumiati-mid-front-v11.jpg?1752338236"
+        "https://cdna.artstation.com/p/assets/images/images/024/057/438/20200208120615/large/ninjason-chan-yuzu.jpg?1581185176",
+        "https://cdna.artstation.com/p/assets/images/images/024/057/438/20200208120615/small/ninjason-chan-yuzu.jpg?1581185176",
+        "https://cdna.artstation.com/p/assets/images/images/024/057/438/20200208120615/smaller_square/ninjason-chan-yuzu.jpg?1581185176"
       ],
-      "value": 463,
-      "scoreLabel": "#37 most liked for \"3d character\"",
+      "value": 477,
+      "scoreLabel": "#23 most liked for \"3d character\"",
       "nsfw": false,
       "postedAt": null,
       "context": "3d character",
-      "heat": 76,
+      "heat": 78,
       "dateKnown": false,
-      "affinity": 0.648,
+      "affinity": 0.577,
       "matched": [
         "3d character",
-        "character",
-        "dark"
+        "character"
       ]
     },
     {
@@ -1145,7 +1142,7 @@
       "postedAt": "2026-12-21T12:36:35.485Z",
       "nsfw": true,
       "context": "pokemon",
-      "heat": 60,
+      "heat": 59,
       "dateKnown": true,
       "affinity": 0.11,
       "matched": [
@@ -1183,55 +1180,56 @@
       "matched": []
     },
     {
-      "id": "artstation:NrbZK1",
+      "id": "artstation:rzWOke",
       "source": "artstation",
-      "title": "Brute concept",
-      "artist": "CODA Sci-Fi Art",
-      "artistUrl": "https://www.artstation.com/coda_studio",
-      "url": "https://www.artstation.com/artwork/NrbZK1",
-      "image": "https://cdnb.artstation.com/p/assets/covers/images/105/059/333/large/coda-sci-fi-art-coda-sci-fi-art-preview-brute.jpg?1797946704",
-      "thumb": "https://cdnb.artstation.com/p/assets/covers/images/105/059/333/medium/coda-sci-fi-art-coda-sci-fi-art-preview-brute.jpg?1797946704",
+      "title": "Holnonk pt.3",
+      "artist": "Oleksii Turaiev",
+      "artistUrl": "https://www.artstation.com/therpp",
+      "url": "https://www.artstation.com/artwork/rzWOke",
+      "image": "https://cdnb.artstation.com/p/assets/covers/images/105/064/869/large/oleksii-turaiev-oleksii-turaiev-preview.jpg?1797960752",
+      "thumb": "https://cdnb.artstation.com/p/assets/covers/images/105/064/869/medium/oleksii-turaiev-oleksii-turaiev-preview.jpg?1797960752",
       "thumbFallbacks": [
-        "https://cdnb.artstation.com/p/assets/covers/images/105/059/333/large/coda-sci-fi-art-coda-sci-fi-art-preview-brute.jpg?1797946704",
-        "https://cdnb.artstation.com/p/assets/covers/images/105/059/333/small/coda-sci-fi-art-coda-sci-fi-art-preview-brute.jpg?1797946704",
-        "https://cdnb.artstation.com/p/assets/covers/images/105/059/333/small_square/coda-sci-fi-art-coda-sci-fi-art-preview-brute.jpg?1797946704",
-        "https://cdnb.artstation.com/p/assets/covers/images/105/059/333/smaller_square/coda-sci-fi-art-coda-sci-fi-art-preview-brute.jpg?1797946704"
+        "https://cdnb.artstation.com/p/assets/covers/images/105/064/869/large/oleksii-turaiev-oleksii-turaiev-preview.jpg?1797960752",
+        "https://cdnb.artstation.com/p/assets/covers/images/105/064/869/small/oleksii-turaiev-oleksii-turaiev-preview.jpg?1797960752",
+        "https://cdnb.artstation.com/p/assets/covers/images/105/064/869/small_square/oleksii-turaiev-oleksii-turaiev-preview.jpg?1797960752",
+        "https://cdnb.artstation.com/p/assets/covers/images/105/064/869/smaller_square/oleksii-turaiev-oleksii-turaiev-preview.jpg?1797960752"
       ],
-      "value": 44,
-      "scoreLabel": "#7 trending",
+      "value": 42,
+      "scoreLabel": "#9 trending",
       "nsfw": false,
       "postedAt": null,
       "freshBy": "feed",
       "context": "Trending",
-      "heat": 84,
+      "heat": 81,
       "dateKnown": false,
       "affinity": 0,
       "matched": []
     },
     {
-      "id": "artsubject:xYL4xW",
+      "id": "artsubject:YGDbb6",
       "source": "artsubjects",
-      "title": "Taras Shevchenko",
-      "artist": "Vlad Shashkin",
-      "artistUrl": "https://www.artstation.com/vladun",
-      "url": "https://www.artstation.com/artwork/xYL4xW",
-      "image": "https://cdna.artstation.com/p/assets/images/images/050/693/100/large/vlx-shashkin-38.jpg?1655452384",
-      "thumb": "https://cdna.artstation.com/p/assets/images/images/050/693/100/medium/vlx-shashkin-38.jpg?1655452384",
+      "title": "Off The Grid - Public Terminal",
+      "artist": "One Pixel Brush",
+      "artistUrl": "https://www.artstation.com/onepixelbrush",
+      "url": "https://www.artstation.com/artwork/YGDbb6",
+      "image": "https://cdna.artstation.com/p/assets/covers/images/096/437/756/large/one-pixel-brush-one-pixel-brush-42-335-gun-88-1-public-terminal-v03-d-thumbnail.webp?1771340812",
+      "thumb": "https://cdna.artstation.com/p/assets/covers/images/096/437/756/medium/one-pixel-brush-one-pixel-brush-42-335-gun-88-1-public-terminal-v03-d-thumbnail.webp?1771340812",
       "thumbFallbacks": [
-        "https://cdna.artstation.com/p/assets/images/images/050/693/100/large/vlx-shashkin-38.jpg?1655452384",
-        "https://cdna.artstation.com/p/assets/images/images/050/693/100/small/vlx-shashkin-38.jpg?1655452384",
-        "https://cdna.artstation.com/p/assets/images/images/050/693/100/smaller_square/vlx-shashkin-38.jpg?1655452384"
+        "https://cdna.artstation.com/p/assets/covers/images/096/437/756/large/one-pixel-brush-one-pixel-brush-42-335-gun-88-1-public-terminal-v03-d-thumbnail.webp?1771340812",
+        "https://cdna.artstation.com/p/assets/covers/images/096/437/756/small/one-pixel-brush-one-pixel-brush-42-335-gun-88-1-public-terminal-v03-d-thumbnail.webp?1771340812",
+        "https://cdna.artstation.com/p/assets/covers/images/096/437/756/smaller_square/one-pixel-brush-one-pixel-brush-42-335-gun-88-1-public-terminal-v03-d-thumbnail.webp?1771340812"
       ],
-      "value": 490,
-      "scoreLabel": "#10 most liked for \"realistic portrait\"",
+      "value": 480,
+      "scoreLabel": "#20 most liked for \"abandoned interior\"",
       "nsfw": false,
       "postedAt": null,
-      "context": "realistic portrait",
-      "heat": 80,
+      "context": "abandoned interior",
+      "heat": 79,
       "dateKnown": false,
-      "affinity": 0.163,
+      "affinity": 0.203,
       "matched": [
-        "portrait"
+        "interior",
+        "abandoned"
       ]
     },
     {
@@ -1272,12 +1270,12 @@
         "head out of frame",
         "large breasts"
       ],
-      "value": 195,
-      "scoreLabel": "score 195 · 193 favourites",
+      "value": 196,
+      "scoreLabel": "score 196 · 193 favourites",
       "postedAt": "2026-12-21T05:02:38.049Z",
       "nsfw": true,
       "context": "indie virtual youtuber",
-      "heat": 46,
+      "heat": 45,
       "dateKnown": true,
       "affinity": 0.305,
       "matched": [
