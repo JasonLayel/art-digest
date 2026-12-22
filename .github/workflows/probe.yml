@@ -41,6 +41,10 @@ on:
         description: 'Sample the latest feed twice to see whether it moves (slow)'
         required: false
         default: 'false'
+      artstation_tags:
+        description: 'Does ArtStation serve tags, so its picks can be scored at all?'
+        required: false
+        default: 'false'
       pinterest_user:
         description: 'Pinterest username, profile URL or pin.it link (blank to skip)'
         required: false
@@ -96,6 +100,10 @@ jobs:
       - name: Is ArtStation's latest feed ordered by upload?
         if: inputs.artstation_churn == 'true'
         run: node tools/probe-artstation-churn.mjs
+
+      - name: Does ArtStation serve anything to score a pick on?
+        if: inputs.artstation_tags == 'true'
+        run: node tools/probe-artstation-tags.mjs
 
       - name: Probe Pinterest
         if: inputs.pinterest_user != ''
