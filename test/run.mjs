@@ -553,6 +553,48 @@ test('likes: untrusted fields are clamped, not trusted', () => {
   assert.ok(likes[0].tags.length <= 12);
 });
 
+test('ranking: a source with little metadata still gets to lead a round', () => {
+  // Affinity counts how much matchable text an item carries. Over 30 days of
+  // archive Danbooru averaged 0.585 on 22.9 tags a piece while ArtStation,
+  // which serves no tags and whose context "Trending" is refused as a source
+  // label, averaged 0.051 and never passed 0.5. Compared raw, the tag-rich
+  // source led every round and ArtStation came last in all of them.
+  const NOW = Date.UTC(2026, 0, 2, 12);
+  const item = (source, id, value, title, tags) => ({
+    id: `${source}-${id}`,
+    source,
+    title,
+    artist: `artist ${id}`,
+    context: source === 'artstation' ? 'Trending' : `ctx-${id}`,
+    url: `https://example.com/${id}`,
+    image: 'https://example.com/i.jpg',
+    thumb: 'https://example.com/t.jpg',
+    tags: tags || [],
+    value,
+    scoreLabel: `${value}`,
+    postedAt: new Date(NOW - 3600_000).toISOString(),
+    nsfw: false,
+  });
+  const taste = { keywords: { forest: 2, temple: 2, blush: 1, ribbon: 1 }, artists: {}, contexts: {}, mute: [] };
+
+  // ArtStation is the hotter source here: its piece is the most popular thing
+  // in the digest. It just has nothing but a title to match on.
+  const bySource = {
+    artstation: [item('artstation', 'top', 9000, 'A forest at dawn')],
+    danbooru: [item('danbooru', 'top', 100, 'girl', ['blush', 'ribbon', 'temple'])],
+  };
+  const ranked = rankItems(bySource, { limit: 2, windowHours: 48, now: NOW, taste });
+  assert.equal(
+    ranked[0].source,
+    'artstation',
+    `the hotter source leads even with less metadata, got ${JSON.stringify(ranked.map((i) => i.source))}`
+  );
+  assert.ok(
+    ranked.find((i) => i.source === 'danbooru'),
+    'and the tag-rich source keeps its slot'
+  );
+});
+
 test('likes: merging adds weight without disturbing what was already there', () => {
   const before = { keywords: { architecture: 3 }, artists: {}, contexts: {}, mute: ['chibi'] };
   const after = mergeLikes(before, [

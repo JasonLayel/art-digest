@@ -688,9 +688,35 @@ export function rankItems(
   // different context each round before repeating one, so a single busy
   // corner can't fill one source's whole share.
   const out = [];
+  /**
+   * Which source leads a round, judged on comparable terms.
+   *
+   * A raw affinity cannot be compared across sources, because it counts how
+   * much matchable text an item carries. Over 30 days Danbooru averaged 0.585
+   * on 22.9 tags a piece, and artsubjects 0.807 because its context IS a
+   * learned subject — it matches by construction. ArtStation carries no tags
+   * and its context is "Trending", which the profile refuses as a source
+   * label, so title and artist are all it has: it averaged 0.051 and never
+   * once passed 0.5. Compared raw, ArtStation came last in every single round
+   * — the site this digest is for, pushed down for having less metadata.
+   *
+   * So a source is judged by how well its best piece does against the best
+   * that source had to offer, which is the same question heat already answers
+   * per source. Within a source the raw order is untouched: dividing by one
+   * constant cannot reorder it.
+   */
+  const bestAffinity = new Map(
+    [...ranked.keys()].map((source) => [
+      source,
+      Math.max(0, ...ranked.get(source).map((item) => item.affinity || 0)),
+    ])
+  );
   const lead = (source) => {
     const top = ranked.get(source)[0];
-    return top ? top.heat + (top.affinity || 0) * tasteWeight : 0;
+    if (!top) return 0;
+    const ceiling = bestAffinity.get(source) || 0;
+    const relative = ceiling > 0 ? (top.affinity || 0) / ceiling : 0;
+    return top.heat + relative * tasteWeight;
   };
   const order = [...ranked.keys()].sort((a, b) => lead(b) - lead(a));
   const taken = new Map(order.map((source) => [source, new Set()]));
