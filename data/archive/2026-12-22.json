@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-22T18:27:17.884Z",
+  "generatedAt": "2026-12-22T18:27:49.935Z",
   "windowHours": 48,
-  "totalCollected": 349,
+  "totalCollected": 350,
   "nsfwPolicy": "include",
   "nsfwCount": 9,
   "taste": {
@@ -55,8 +55,8 @@
       "home": "https://www.artstation.com",
       "status": "ok",
       "fetched": 500,
-      "kept": 199,
-      "note": "10 subjects · 299 already shown, skipped",
+      "kept": 200,
+      "note": "10 subjects · 298 already shown, skipped",
       "nsfw": 0,
       "error": null
     }
@@ -518,8 +518,8 @@
         "https://cdnb.artstation.com/p/assets/covers/images/081/461/569/small/ankit-garg-ankit-garg-link-insta-01aa.jpg?1730319600",
         "https://cdnb.artstation.com/p/assets/covers/images/081/461/569/smaller_square/ankit-garg-ankit-garg-link-insta-01aa.jpg?1730319600"
       ],
-      "value": 478,
-      "scoreLabel": "#22 most liked for \"forest environment\"",
+      "value": 477,
+      "scoreLabel": "#23 most liked for \"forest environment\"",
       "nsfw": false,
       "postedAt": null,
       "context": "forest environment",
@@ -928,18 +928,18 @@
       "matched": []
     },
     {
-      "id": "artsubject:v2D086",
+      "id": "artsubject:8eaGnq",
       "source": "artsubjects",
-      "title": "Fallen Space Station",
-      "artist": "Andrew Palyanov",
-      "artistUrl": "https://www.artstation.com/andrewpalyanov",
-      "url": "https://www.artstation.com/artwork/v2D086",
-      "image": "https://cdna.artstation.com/p/assets/images/images/028/888/662/20200727031934/smaller_square/andrew-palyanov-ship-desert-6-flatten.jpg?1595837975",
-      "thumb": "https://cdna.artstation.com/p/assets/images/images/028/888/662/20200727031934/smaller_square/andrew-palyanov-ship-desert-6-flatten.jpg?1595837975",
+      "title": "Hobbit mansion",
+      "artist": "Johannes Burström",
+      "artistUrl": "https://www.artstation.com/kodapojken",
+      "url": "https://www.artstation.com/artwork/8eaGnq",
+      "image": "https://cdna.artstation.com/p/assets/covers/images/035/198/184/large/johannes-burstrom-johannes-burstrom-thumb.jpg?1614345056",
+      "thumb": "https://cdna.artstation.com/p/assets/covers/images/035/198/184/medium/johannes-burstrom-johannes-burstrom-thumb.jpg?1614345056",
       "thumbFallbacks": [
-        "https://cdna.artstation.com/p/assets/images/images/028/888/662/20200727031934/large/andrew-palyanov-ship-desert-6-flatten.jpg?1595837975",
-        "https://cdna.artstation.com/p/assets/images/images/028/888/662/20200727031934/small/andrew-palyanov-ship-desert-6-flatten.jpg?1595837975",
-        "https://cdna.artstation.com/p/assets/images/images/028/888/662/20200727031934/smaller_square/andrew-palyanov-ship-desert-6-flatten.jpg?1595837975"
+        "https://cdna.artstation.com/p/assets/covers/images/035/198/184/large/johannes-burstrom-johannes-burstrom-thumb.jpg?1614345056",
+        "https://cdna.artstation.com/p/assets/covers/images/035/198/184/small/johannes-burstrom-johannes-burstrom-thumb.jpg?1614345056",
+        "https://cdna.artstation.com/p/assets/covers/images/035/198/184/smaller_square/johannes-burstrom-johannes-burstrom-thumb.jpg?1614345056"
       ],
       "value": 481,
       "scoreLabel": "#19 most liked for \"space station\"",
@@ -1209,30 +1209,29 @@
       "matched": []
     },
     {
-      "id": "artsubject:YGDbb6",
+      "id": "artsubject:xYL4xW",
       "source": "artsubjects",
-      "title": "Off The Grid - Public Terminal",
-      "artist": "One Pixel Brush",
-      "artistUrl": "https://www.artstation.com/onepixelbrush",
-      "url": "https://www.artstation.com/artwork/YGDbb6",
-      "image": "https://cdna.artstation.com/p/assets/covers/images/096/437/756/large/one-pixel-brush-one-pixel-brush-42-335-gun-88-1-public-terminal-v03-d-thumbnail.webp?1771340812",
-      "thumb": "https://cdna.artstation.com/p/assets/covers/images/096/437/756/medium/one-pixel-brush-one-pixel-brush-42-335-gun-88-1-public-terminal-v03-d-thumbnail.webp?1771340812",
+      "title": "Taras Shevchenko",
+      "artist": "Vlad Shashkin",
+      "artistUrl": "https://www.artstation.com/vladun",
+      "url": "https://www.artstation.com/artwork/xYL4xW",
+      "image": "https://cdna.artstation.com/p/assets/images/images/050/693/100/large/vlx-shashkin-38.jpg?1655452384",
+      "thumb": "https://cdna.artstation.com/p/assets/images/images/050/693/100/medium/vlx-shashkin-38.jpg?1655452384",
       "thumbFallbacks": [
-        "https://cdna.artstation.com/p/assets/covers/images/096/437/756/large/one-pixel-brush-one-pixel-brush-42-335-gun-88-1-public-terminal-v03-d-thumbnail.webp?1771340812",
-        "https://cdna.artstation.com/p/assets/covers/images/096/437/756/small/one-pixel-brush-one-pixel-brush-42-335-gun-88-1-public-terminal-v03-d-thumbnail.webp?1771340812",
-        "https://cdna.artstation.com/p/assets/covers/images/096/437/756/smaller_square/one-pixel-brush-one-pixel-brush-42-335-gun-88-1-public-terminal-v03-d-thumbnail.webp?1771340812"
+        "https://cdna.artstation.com/p/assets/images/images/050/693/100/large/vlx-shashkin-38.jpg?1655452384",
+        "https://cdna.artstation.com/p/assets/images/images/050/693/100/small/vlx-shashkin-38.jpg?1655452384",
+        "https://cdna.artstation.com/p/assets/images/images/050/693/100/smaller_square/vlx-shashkin-38.jpg?1655452384"
       ],
-      "value": 481,
-      "scoreLabel": "#19 most liked for \"abandoned interior\"",
+      "value": 490,
+      "scoreLabel": "#10 most liked for \"realistic portrait\"",
       "nsfw": false,
       "postedAt": null,
-      "context": "abandoned interior",
-      "heat": 79,
+      "context": "realistic portrait",
+      "heat": 80,
       "dateKnown": false,
-      "affinity": 0.203,
+      "affinity": 0.163,
       "matched": [
-        "interior",
-        "abandoned"
+        "portrait"
       ]
     },
     {
