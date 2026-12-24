@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-24T00:18:40.917Z",
+  "generatedAt": "2026-12-24T00:19:45.078Z",
   "windowHours": 48,
   "totalCollected": 716,
   "nsfwPolicy": "include",
@@ -161,8 +161,8 @@
         "interracial",
         "leg up"
       ],
-      "value": 321,
-      "scoreLabel": "score 321 · 301 favourites",
+      "value": 322,
+      "scoreLabel": "score 322 · 302 favourites",
       "postedAt": "2026-12-22T06:01:15.023Z",
       "nsfw": true,
       "context": "blue archive",
@@ -363,18 +363,18 @@
       "matched": []
     },
     {
-      "id": "artsubject:Po5GX1",
+      "id": "artsubject:BmeRmz",
       "source": "artsubjects",
-      "title": "Giant's End Village",
-      "artist": "Vincent Barbe",
-      "artistUrl": "https://www.artstation.com/vincentbarbe",
-      "url": "https://www.artstation.com/artwork/Po5GX1",
-      "image": "https://cdna.artstation.com/p/assets/images/images/034/015/612/20210120122825/smaller_square/vincent-barbe-barbevincentfinalproject-01.jpg?1611167305",
-      "thumb": "https://cdna.artstation.com/p/assets/images/images/034/015/612/20210120122825/smaller_square/vincent-barbe-barbevincentfinalproject-01.jpg?1611167305",
+      "title": "Old London Slums",
+      "artist": "Ivanna Liittschwager",
+      "artistUrl": "https://www.artstation.com/iliittschwager",
+      "url": "https://www.artstation.com/artwork/BmeRmz",
+      "image": "https://cdnb.artstation.com/p/assets/covers/images/018/681/919/20190611202310/smaller_square/ivanna-liittschwager-02-c.jpg?1560302590",
+      "thumb": "https://cdnb.artstation.com/p/assets/covers/images/018/681/919/20190611202310/smaller_square/ivanna-liittschwager-02-c.jpg?1560302590",
       "thumbFallbacks": [
-        "https://cdna.artstation.com/p/assets/images/images/034/015/612/20210120122825/large/vincent-barbe-barbevincentfinalproject-01.jpg?1611167305",
-        "https://cdna.artstation.com/p/assets/images/images/034/015/612/20210120122825/small/vincent-barbe-barbevincentfinalproject-01.jpg?1611167305",
-        "https://cdna.artstation.com/p/assets/images/images/034/015/612/20210120122825/smaller_square/vincent-barbe-barbevincentfinalproject-01.jpg?1611167305"
+        "https://cdnb.artstation.com/p/assets/covers/images/018/681/919/20190611202310/large/ivanna-liittschwager-02-c.jpg?1560302590",
+        "https://cdnb.artstation.com/p/assets/covers/images/018/681/919/20190611202310/small/ivanna-liittschwager-02-c.jpg?1560302590",
+        "https://cdnb.artstation.com/p/assets/covers/images/018/681/919/20190611202310/smaller_square/ivanna-liittschwager-02-c.jpg?1560302590"
       ],
       "value": 466,
       "scoreLabel": "#34 most liked for \"unreal engine environment\"",
@@ -388,8 +388,7 @@
         "unreal engine environment",
         "environment",
         "unreal",
-        "engine",
-        "village"
+        "engine"
       ]
     },
     {
@@ -890,30 +889,31 @@
       "matched": []
     },
     {
-      "id": "artsubject:1N1Q2e",
+      "id": "artsubject:68ZlqO",
       "source": "artsubjects",
-      "title": "高原小村",
-      "artist": "Rynir",
-      "artistUrl": "https://www.artstation.com/rynir",
-      "url": "https://www.artstation.com/artwork/1N1Q2e",
-      "image": "https://cdna.artstation.com/p/assets/images/images/078/554/574/20240731082324/smaller_square/rhein-noc-1.jpg?1722432205",
-      "thumb": "https://cdna.artstation.com/p/assets/images/images/078/554/574/20240731082324/smaller_square/rhein-noc-1.jpg?1722432205",
+      "title": "Sacred tree part II",
+      "artist": "ianxue",
+      "artistUrl": "https://www.artstation.com/zoines",
+      "url": "https://www.artstation.com/artwork/68ZlqO",
+      "image": "https://cdna.artstation.com/p/assets/images/images/032/472/110/20201128002852/smaller_square/x-zzzy-01-3-2.jpg?1606544932",
+      "thumb": "https://cdna.artstation.com/p/assets/images/images/032/472/110/20201128002852/smaller_square/x-zzzy-01-3-2.jpg?1606544932",
       "thumbFallbacks": [
-        "https://cdna.artstation.com/p/assets/images/images/078/554/574/20240731082324/large/rhein-noc-1.jpg?1722432205",
-        "https://cdna.artstation.com/p/assets/images/images/078/554/574/20240731082324/small/rhein-noc-1.jpg?1722432205",
-        "https://cdna.artstation.com/p/assets/images/images/078/554/574/20240731082324/smaller_square/rhein-noc-1.jpg?1722432205"
+        "https://cdna.artstation.com/p/assets/images/images/032/472/110/20201128002852/large/x-zzzy-01-3-2.jpg?1606544932",
+        "https://cdna.artstation.com/p/assets/images/images/032/472/110/20201128002852/small/x-zzzy-01-3-2.jpg?1606544932",
+        "https://cdna.artstation.com/p/assets/images/images/032/472/110/20201128002852/smaller_square/x-zzzy-01-3-2.jpg?1606544932"
       ],
-      "value": 478,
-      "scoreLabel": "#22 most liked for \"environment concept art\"",
+      "value": 465,
+      "scoreLabel": "#35 most liked for \"environment concept art\"",
       "nsfw": false,
       "postedAt": null,
       "context": "environment concept art",
-      "heat": 77,
+      "heat": 75,
       "dateKnown": false,
-      "affinity": 0.833,
+      "affinity": 0.877,
       "matched": [
         "environment concept art",
-        "environment"
+        "environment",
+        "tree"
       ]
     },
     {
