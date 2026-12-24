@@ -505,6 +505,22 @@ export const DEFAULT_SUBJECTS = [
   'realistic portrait', //       portrait 30, and the likenesses among the likes
   '3d character', //             asked for directly
   'castle ruins', //             castle 23, ruins 19
+  // Added once artsubjects took a double share: fourteen slots over ten
+  // subjects would have repeated themes rather than widened them. Each of
+  // these was checked against ArtStation search — all return a full page,
+  // with zero overlap against the subject before it, so each brings distinct
+  // work rather than reshuffling the same pieces.
+  'desert environment', //       desert 0.66 — 4,816 results
+  'medieval village', //         village 0.56 — 2,760
+  'kitchen interior', //         kitchen 0.56 — 5,055
+  'mountain landscape', //       3,528; the landscapes among the likes
+  'fantasy landscape', //        4,999
+  'sci-fi corridor', //          2,484 — the interiors the station work leans on
+  'underwater environment', //   1,708 — the narrowest of the eight
+  'environment lighting', //     lighting 1.02 — 74,330, so the broadest: a
+  //                             technique rather than a subject, kept because
+  //                             it still returned work shared with no other
+  //                             query, but the first to drop if it drifts.
 ];
 
 /** Every piece the digest has ever shown, so a subject search can skip them. */
