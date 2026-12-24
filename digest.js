@@ -15,10 +15,14 @@
   const STALE_AFTER_HOURS = 36;
 
   const SOURCE_META = {
-    artstation: { label: 'ArtStation', color: 'var(--artstation)' },
+    artstation: { label: 'ArtStation · trending', color: 'var(--artstation)' },
     pixiv: { label: 'Pixiv', color: 'var(--pixiv)' },
     danbooru: { label: 'Danbooru', color: 'var(--danbooru)' },
-    artsubjects: { label: 'Your subjects', color: 'var(--subjects)' },
+    // Both of these are ArtStation, asked two different ways: the trending
+    // feed, and a search over the ten subjects drawn from the ArtStation
+    // likes. "Your subjects" alone never said whose site it was, and the raw
+    // id reaches the hearts export, where it read as a fourth site entirely.
+    artsubjects: { label: 'ArtStation · your subjects', color: 'var(--subjects)' },
   };
 
   const $ = (id) => document.getElementById(id);
