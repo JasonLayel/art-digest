@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-24T00:22:37.878Z",
+  "generatedAt": "2026-12-24T00:23:20.627Z",
   "windowHours": 48,
   "totalCollected": 707,
   "nsfwPolicy": "include",
@@ -92,6 +92,36 @@
       ]
     },
     {
+      "id": "artsubject:Po5GX1",
+      "source": "artsubjects",
+      "title": "Giant's End Village",
+      "artist": "Vincent Barbe",
+      "artistUrl": "https://www.artstation.com/vincentbarbe",
+      "url": "https://www.artstation.com/artwork/Po5GX1",
+      "image": "https://cdna.artstation.com/p/assets/images/images/034/015/612/20210120122825/smaller_square/vincent-barbe-barbevincentfinalproject-01.jpg?1611167305",
+      "thumb": "https://cdna.artstation.com/p/assets/images/images/034/015/612/20210120122825/smaller_square/vincent-barbe-barbevincentfinalproject-01.jpg?1611167305",
+      "thumbFallbacks": [
+        "https://cdna.artstation.com/p/assets/images/images/034/015/612/20210120122825/large/vincent-barbe-barbevincentfinalproject-01.jpg?1611167305",
+        "https://cdna.artstation.com/p/assets/images/images/034/015/612/20210120122825/small/vincent-barbe-barbevincentfinalproject-01.jpg?1611167305",
+        "https://cdna.artstation.com/p/assets/images/images/034/015/612/20210120122825/smaller_square/vincent-barbe-barbevincentfinalproject-01.jpg?1611167305"
+      ],
+      "value": 466,
+      "scoreLabel": "#34 most liked for \"unreal engine environment\"",
+      "nsfw": false,
+      "postedAt": null,
+      "context": "unreal engine environment",
+      "heat": 75,
+      "dateKnown": false,
+      "affinity": 1,
+      "matched": [
+        "unreal engine environment",
+        "environment",
+        "unreal",
+        "engine",
+        "village"
+      ]
+    },
+    {
       "id": "artsubject:2q2W6K",
       "source": "artsubjects",
       "title": "Japan sketches in UE5 : Part 2",
@@ -117,36 +147,6 @@
         "ancient temple",
         "temple",
         "ancient"
-      ]
-    },
-    {
-      "id": "artsubject:Po5GX1",
-      "source": "artsubjects",
-      "title": "Giant's End Village",
-      "artist": "Vincent Barbe",
-      "artistUrl": "https://www.artstation.com/vincentbarbe",
-      "url": "https://www.artstation.com/artwork/Po5GX1",
-      "image": "https://cdna.artstation.com/p/assets/images/images/034/015/612/20210120122825/smaller_square/vincent-barbe-barbevincentfinalproject-01.jpg?1611167305",
-      "thumb": "https://cdna.artstation.com/p/assets/images/images/034/015/612/20210120122825/smaller_square/vincent-barbe-barbevincentfinalproject-01.jpg?1611167305",
-      "thumbFallbacks": [
-        "https://cdna.artstation.com/p/assets/images/images/034/015/612/20210120122825/large/vincent-barbe-barbevincentfinalproject-01.jpg?1611167305",
-        "https://cdna.artstation.com/p/assets/images/images/034/015/612/20210120122825/small/vincent-barbe-barbevincentfinalproject-01.jpg?1611167305",
-        "https://cdna.artstation.com/p/assets/images/images/034/015/612/20210120122825/smaller_square/vincent-barbe-barbevincentfinalproject-01.jpg?1611167305"
-      ],
-      "value": 465,
-      "scoreLabel": "#35 most liked for \"unreal engine environment\"",
-      "nsfw": false,
-      "postedAt": null,
-      "context": "unreal engine environment",
-      "heat": 75,
-      "dateKnown": false,
-      "affinity": 1,
-      "matched": [
-        "unreal engine environment",
-        "environment",
-        "unreal",
-        "engine",
-        "village"
       ]
     },
     {
@@ -257,18 +257,18 @@
       "matched": []
     },
     {
-      "id": "artsubject:qQWLBP",
+      "id": "artsubject:d8ZqXe",
       "source": "artsubjects",
-      "title": "Belle - Concept Art",
-      "artist": "Almu Redondo",
-      "artistUrl": "https://www.artstation.com/almuredondo",
-      "url": "https://www.artstation.com/artwork/qQWLBP",
-      "image": "https://cdna.artstation.com/p/assets/covers/images/055/814/250/large/almu-redondo-almu-redondo-belle-banner-04.jpg?1667824348",
-      "thumb": "https://cdna.artstation.com/p/assets/covers/images/055/814/250/medium/almu-redondo-almu-redondo-belle-banner-04.jpg?1667824348",
+      "title": "Castle Ruins",
+      "artist": "Adrian CLEVINGER",
+      "artistUrl": "https://www.artstation.com/a_clevinger",
+      "url": "https://www.artstation.com/artwork/d8ZqXe",
+      "image": "https://cdna.artstation.com/p/assets/covers/images/080/146/456/large/adrian-clevinger-adrian-clevinger-t-castleruins.jpg?1726784310",
+      "thumb": "https://cdna.artstation.com/p/assets/covers/images/080/146/456/medium/adrian-clevinger-adrian-clevinger-t-castleruins.jpg?1726784310",
       "thumbFallbacks": [
-        "https://cdna.artstation.com/p/assets/covers/images/055/814/250/large/almu-redondo-almu-redondo-belle-banner-04.jpg?1667824348",
-        "https://cdna.artstation.com/p/assets/covers/images/055/814/250/small/almu-redondo-almu-redondo-belle-banner-04.jpg?1667824348",
-        "https://cdna.artstation.com/p/assets/covers/images/055/814/250/smaller_square/almu-redondo-almu-redondo-belle-banner-04.jpg?1667824348"
+        "https://cdna.artstation.com/p/assets/covers/images/080/146/456/large/adrian-clevinger-adrian-clevinger-t-castleruins.jpg?1726784310",
+        "https://cdna.artstation.com/p/assets/covers/images/080/146/456/small/adrian-clevinger-adrian-clevinger-t-castleruins.jpg?1726784310",
+        "https://cdna.artstation.com/p/assets/covers/images/080/146/456/smaller_square/adrian-clevinger-adrian-clevinger-t-castleruins.jpg?1726784310"
       ],
       "value": 464,
       "scoreLabel": "#36 most liked for \"castle ruins\"",
@@ -432,8 +432,8 @@
         "https://cdnb.artstation.com/p/assets/images/images/007/866/467/20171026065736/small/sergey-vasnev-sergey-vasnev-1-187.jpg?1509019057",
         "https://cdnb.artstation.com/p/assets/images/images/007/866/467/20171026065736/smaller_square/sergey-vasnev-sergey-vasnev-1-187.jpg?1509019057"
       ],
-      "value": 473,
-      "scoreLabel": "#27 most liked for \"forest environment\"",
+      "value": 472,
+      "scoreLabel": "#28 most liked for \"forest environment\"",
       "nsfw": false,
       "postedAt": null,
       "context": "forest environment",
@@ -447,32 +447,30 @@
       ]
     },
     {
-      "id": "artsubject:26wAY",
+      "id": "artsubject:1N1Q2e",
       "source": "artsubjects",
-      "title": "Victorian House",
-      "artist": "Maria Yue💡",
-      "artistUrl": "https://www.artstation.com/xiaowantou",
-      "url": "https://www.artstation.com/artwork/26wAY",
-      "image": "https://cdnb.artstation.com/p/assets/covers/images/008/246/319/20171123100736/smaller_square/maria-yue-highresscreenshot00104.jpg?1511453257",
-      "thumb": "https://cdnb.artstation.com/p/assets/covers/images/008/246/319/20171123100736/smaller_square/maria-yue-highresscreenshot00104.jpg?1511453257",
+      "title": "高原小村",
+      "artist": "Rynir",
+      "artistUrl": "https://www.artstation.com/rynir",
+      "url": "https://www.artstation.com/artwork/1N1Q2e",
+      "image": "https://cdna.artstation.com/p/assets/images/images/078/554/574/20240731082324/smaller_square/rhein-noc-1.jpg?1722432205",
+      "thumb": "https://cdna.artstation.com/p/assets/images/images/078/554/574/20240731082324/smaller_square/rhein-noc-1.jpg?1722432205",
       "thumbFallbacks": [
-        "https://cdnb.artstation.com/p/assets/covers/images/008/246/319/20171123100736/large/maria-yue-highresscreenshot00104.jpg?1511453257",
-        "https://cdnb.artstation.com/p/assets/covers/images/008/246/319/20171123100736/small/maria-yue-highresscreenshot00104.jpg?1511453257",
-        "https://cdnb.artstation.com/p/assets/covers/images/008/246/319/20171123100736/smaller_square/maria-yue-highresscreenshot00104.jpg?1511453257"
+        "https://cdna.artstation.com/p/assets/images/images/078/554/574/20240731082324/large/rhein-noc-1.jpg?1722432205",
+        "https://cdna.artstation.com/p/assets/images/images/078/554/574/20240731082324/small/rhein-noc-1.jpg?1722432205",
+        "https://cdna.artstation.com/p/assets/images/images/078/554/574/20240731082324/smaller_square/rhein-noc-1.jpg?1722432205"
       ],
-      "value": 476,
-      "scoreLabel": "#24 most liked for \"environment lighting\"",
+      "value": 478,
+      "scoreLabel": "#22 most liked for \"environment concept art\"",
       "nsfw": false,
       "postedAt": null,
-      "context": "environment lighting",
-      "heat": 76,
+      "context": "environment concept art",
+      "heat": 77,
       "dateKnown": false,
-      "affinity": 0.842,
+      "affinity": 0.833,
       "matched": [
-        "Maria Yue💡",
-        "environment",
-        "house",
-        "lighting"
+        "environment concept art",
+        "environment"
       ]
     },
     {
@@ -576,30 +574,32 @@
       "matched": []
     },
     {
-      "id": "artsubject:QX6Pv8",
+      "id": "artsubject:26wAY",
       "source": "artsubjects",
-      "title": "Summit Sanctum",
-      "artist": "Chris Falkenberg",
-      "artistUrl": "https://www.artstation.com/cfalkenberg",
-      "url": "https://www.artstation.com/artwork/QX6Pv8",
-      "image": "https://cdnb.artstation.com/p/assets/images/images/070/042/137/20231203124315/smaller_square/chris-falkenberg-summitsanctum01-cf.jpg?1701628995",
-      "thumb": "https://cdnb.artstation.com/p/assets/images/images/070/042/137/20231203124315/smaller_square/chris-falkenberg-summitsanctum01-cf.jpg?1701628995",
+      "title": "Victorian House",
+      "artist": "Maria Yue💡",
+      "artistUrl": "https://www.artstation.com/xiaowantou",
+      "url": "https://www.artstation.com/artwork/26wAY",
+      "image": "https://cdnb.artstation.com/p/assets/covers/images/008/246/319/20171123100736/smaller_square/maria-yue-highresscreenshot00104.jpg?1511453257",
+      "thumb": "https://cdnb.artstation.com/p/assets/covers/images/008/246/319/20171123100736/smaller_square/maria-yue-highresscreenshot00104.jpg?1511453257",
       "thumbFallbacks": [
-        "https://cdnb.artstation.com/p/assets/images/images/070/042/137/20231203124315/large/chris-falkenberg-summitsanctum01-cf.jpg?1701628995",
-        "https://cdnb.artstation.com/p/assets/images/images/070/042/137/20231203124315/small/chris-falkenberg-summitsanctum01-cf.jpg?1701628995",
-        "https://cdnb.artstation.com/p/assets/images/images/070/042/137/20231203124315/smaller_square/chris-falkenberg-summitsanctum01-cf.jpg?1701628995"
+        "https://cdnb.artstation.com/p/assets/covers/images/008/246/319/20171123100736/large/maria-yue-highresscreenshot00104.jpg?1511453257",
+        "https://cdnb.artstation.com/p/assets/covers/images/008/246/319/20171123100736/small/maria-yue-highresscreenshot00104.jpg?1511453257",
+        "https://cdnb.artstation.com/p/assets/covers/images/008/246/319/20171123100736/smaller_square/maria-yue-highresscreenshot00104.jpg?1511453257"
       ],
-      "value": 477,
-      "scoreLabel": "#23 most liked for \"environment concept art\"",
+      "value": 476,
+      "scoreLabel": "#24 most liked for \"environment lighting\"",
       "nsfw": false,
       "postedAt": null,
-      "context": "environment concept art",
+      "context": "environment lighting",
       "heat": 76,
       "dateKnown": false,
-      "affinity": 0.833,
+      "affinity": 0.842,
       "matched": [
-        "environment concept art",
-        "environment"
+        "Maria Yue💡",
+        "environment",
+        "house",
+        "lighting"
       ]
     },
     {
@@ -616,8 +616,8 @@
         "https://cdna.artstation.com/p/assets/covers/images/060/109/460/small/mateo-chilla-mateo-chilla-chilla-mateo-ancient-ruins-thumbnail.jpg?1677836881",
         "https://cdna.artstation.com/p/assets/covers/images/060/109/460/smaller_square/mateo-chilla-mateo-chilla-chilla-mateo-ancient-ruins-thumbnail.jpg?1677836881"
       ],
-      "value": 477,
-      "scoreLabel": "#23 most liked for \"mountain landscape\"",
+      "value": 476,
+      "scoreLabel": "#24 most liked for \"mountain landscape\"",
       "nsfw": false,
       "postedAt": null,
       "context": "mountain landscape",
@@ -995,8 +995,8 @@
         "navel",
         "purple eyes"
       ],
-      "value": 185,
-      "scoreLabel": "score 185 · 161 favourites",
+      "value": 186,
+      "scoreLabel": "score 186 · 162 favourites",
       "postedAt": "2026-12-23T04:56:11.782Z",
       "nsfw": true,
       "context": "honkai: star rail",
@@ -1101,8 +1101,8 @@
         "https://cdnb.artstation.com/p/assets/covers/images/011/668/509/small/ansdj-kim-thumbnail2.jpg?1530763072",
         "https://cdnb.artstation.com/p/assets/covers/images/011/668/509/smaller_square/ansdj-kim-thumbnail2.jpg?1530763072"
       ],
-      "value": 476,
-      "scoreLabel": "#24 most liked for \"3d character\"",
+      "value": 475,
+      "scoreLabel": "#25 most liked for \"3d character\"",
       "nsfw": false,
       "postedAt": null,
       "context": "3d character",
