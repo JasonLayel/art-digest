@@ -426,7 +426,7 @@ test('taste: the score saturates, so a pile of weak matches cannot beat everythi
 
 test('taste: an unreadable or absent profile is simply no profile', async () => {
   const none = await loadTaste('/nonexistent-directory-for-this-test');
-  assert.deepEqual(none, { keywords: {}, artists: {}, contexts: {}, mute: [] });
+  assert.deepEqual(none, { keywords: {}, artists: {}, contexts: {}, sources: {}, mute: [] });
 });
 
 test('taste: derived vocabulary drops noise words, while written keywords keep working', () => {
@@ -551,6 +551,35 @@ test('likes: untrusted fields are clamped, not trusted', () => {
   assert.ok(likes.length <= 200, 'the number of likes is bounded');
   assert.ok(likes[0].artist.length <= 120, 'and so is each field');
   assert.ok(likes[0].tags.length <= 12);
+});
+
+test('loadTaste: carries the per-source share through to the ranker', async () => {
+  // rankItems reads the share from taste.sources, but loadTaste rebuilt the
+  // profile from a fixed list of keys and dropped it, so a share set in
+  // taste.json never arrived and every source stayed at one turn. The other
+  // ranking tests hand a profile straight to rankItems, so none of them went
+  // through this function and the split stayed even with a 2 in the file.
+  const { mkdtemp, writeFile } = await import('node:fs/promises');
+  const { tmpdir } = await import('node:os');
+  const { join } = await import('node:path');
+  const dir = await mkdtemp(join(tmpdir(), 'taste-'));
+  await writeFile(
+    join(dir, 'taste.json'),
+    JSON.stringify({
+      keywords: { forest: 2 },
+      artists: {},
+      contexts: {},
+      sources: { artsubjects: 2, danbooru: 0, broken: 'nonsense' },
+      mute: ['chibi'],
+    })
+  );
+
+  const loaded = await loadTaste(dir);
+  assert.equal(loaded.sources.artsubjects, 2, 'a double share survives the load');
+  assert.equal(loaded.sources.danbooru, 0, 'and so does a zero, which drops a source');
+  assert.ok(!('broken' in loaded.sources), 'a value that is not a number is left out');
+  assert.deepEqual(loaded.mute, ['chibi'], 'the rest of the profile is unchanged');
+  assert.equal(loaded.keywords.forest, 2);
 });
 
 test('ranking: a source with little metadata still gets to lead a round', () => {

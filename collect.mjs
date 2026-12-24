@@ -811,7 +811,7 @@ export function itemWords(item) {
   );
 }
 
-export const EMPTY_TASTE = { keywords: {}, artists: {}, contexts: {}, mute: [] };
+export const EMPTY_TASTE = { keywords: {}, artists: {}, contexts: {}, sources: {}, mute: [] };
 
 /**
  * How well a piece matches the profile, as 0–1 plus the reasons why.
@@ -878,10 +878,22 @@ export async function loadTaste(dir) {
   try {
     const raw = await readFile(join(dir, 'taste.json'), 'utf8');
     const parsed = JSON.parse(raw);
+    // sources carries the per-source share the round-robin reads. Rebuilding
+    // the profile from a fixed list of keys dropped it here, so a share set in
+    // taste.json never reached rankItems and every source stayed at one turn —
+    // including one set to 2, which went on producing an even split. The
+    // ranking tests pass a profile straight to rankItems, so none of them ever
+    // went through this function.
+    const sources = {};
+    for (const [source, weight] of Object.entries(parsed.sources || {})) {
+      const n = Number(weight);
+      if (Number.isFinite(n) && n >= 0) sources[source] = n;
+    }
     return {
       keywords: parsed.keywords || {},
       artists: parsed.artists || {},
       contexts: parsed.contexts || {},
+      sources,
       mute: Array.isArray(parsed.mute) ? parsed.mute : [],
     };
   } catch {
